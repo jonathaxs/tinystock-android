@@ -3,6 +3,7 @@ package com.jonathaxs.tinystock.ui.main
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -119,8 +120,10 @@ private fun settingsRoute(page: SettingsPage) = "$ROUTE_SETTINGS/${page.name}"
 @Composable
 fun TinyStockApp(viewModel: MainViewModel = viewModel()) {
     val accent by viewModel.accentColor.collectAsStateWithLifecycle()
+    val appearance by viewModel.appearanceMode.collectAsStateWithLifecycle()
     val launch by viewModel.launchState.collectAsStateWithLifecycle()
-    TinyStockTheme(accent = accent) {
+    // Modo escolhido em Ajustes > Aparencia; no padrao (dispositivo) segue o sistema.
+    TinyStockTheme(darkTheme = appearance.isDark(isSystemInDarkTheme()), accent = accent) {
         ApplyOrientationLock()
         Crossfade(targetState = launch, animationSpec = tween(500), label = "launch") { state ->
             when (state) {
@@ -262,7 +265,10 @@ private fun MainScreen(viewModel: MainViewModel) {
                         onOpenTrash = { navController.navigate(ROUTE_STORES_TRASH) { launchSingleTop = true } },
                         onBack = back,
                     )
-                    SettingsPage.Colors -> ColorSettingsScreen(accent, viewModel::setAccentColor, back)
+                    SettingsPage.Colors -> {
+                        val appearance by viewModel.appearanceMode.collectAsStateWithLifecycle()
+                        ColorSettingsScreen(accent, viewModel::setAccentColor, appearance, viewModel::setAppearanceMode, back)
+                    }
                     SettingsPage.Calendar -> {
                         val enabled by viewModel.calendarExportEnabled.collectAsStateWithLifecycle()
                         CalendarExportSettingsScreen(enabled, viewModel::setCalendarExportEnabled, back)

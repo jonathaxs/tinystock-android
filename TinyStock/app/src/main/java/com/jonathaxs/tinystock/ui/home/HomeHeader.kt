@@ -9,7 +9,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -80,10 +79,11 @@ import com.jonathaxs.tinystock.ui.components.PopoverTitle
 import com.jonathaxs.tinystock.ui.components.StoreImage
 import com.jonathaxs.tinystock.ui.components.appCard
 import com.jonathaxs.tinystock.ui.icons.AppIcons
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import com.jonathaxs.tinystock.ui.theme.isAppInDarkTheme
 import java.text.NumberFormat
 import java.time.Instant
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 // region Titulo com a loja atual
 
@@ -195,7 +195,7 @@ fun HomeHero(
         }
     }
     val summary = remember(products, variants, orders, now) { HomeSummary.from(products, variants, orders, now) }
-    val darkTheme = isSystemInDarkTheme()
+    val darkTheme = isAppInDarkTheme()
     val graphite = StockBoxColors.graphite(darkTheme)
 
     // As barras crescem ao abrir; com animacoes desligadas no sistema, ja aparecem prontas.

@@ -9,20 +9,8 @@ import android.provider.Settings
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import com.jonathaxs.tinystock.ui.components.AppSecondaryButton
-import kotlinx.coroutines.launch
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,17 +29,26 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -62,6 +59,7 @@ import com.jonathaxs.tinystock.R
 import com.jonathaxs.tinystock.core.model.AppAccentColor
 import com.jonathaxs.tinystock.ui.components.AppGroupedCard
 import com.jonathaxs.tinystock.ui.components.AppPage
+import com.jonathaxs.tinystock.ui.components.AppSecondaryButton
 import com.jonathaxs.tinystock.ui.components.AppSectionLabel
 import com.jonathaxs.tinystock.ui.components.AppStyle
 import com.jonathaxs.tinystock.ui.components.CircleIcon
@@ -69,6 +67,8 @@ import com.jonathaxs.tinystock.ui.components.appCard
 import com.jonathaxs.tinystock.ui.icons.AppIcons
 import com.jonathaxs.tinystock.ui.products.SwitchRow
 import com.jonathaxs.tinystock.ui.theme.color
+import com.jonathaxs.tinystock.ui.theme.isAppInDarkTheme
+import kotlinx.coroutines.launch
 
 private const val FEEDBACK_EMAIL = "contato@jonathasmotta.com"
 private const val ICON_TAP_GOAL = 5
@@ -168,7 +168,7 @@ private fun SettingsScrollPage(title: String, onBack: () -> Unit, content: @Comp
 /** Exportacao para a agenda do aparelho. Porte do `CalendarExportSettingsView` do iOS. */
 @Composable
 fun CalendarExportSettingsScreen(isEnabled: Boolean, onChange: (Boolean) -> Unit, onBack: () -> Unit) {
-    val dark = isSystemInDarkTheme()
+    val dark = isAppInDarkTheme()
     SettingsScrollPage(stringResource(R.string.settings_calendar_title), onBack) {
         SettingsCardSection(
             title = stringResource(R.string.settings_calendar_export_section),
@@ -270,7 +270,7 @@ fun AboutScreen(onReopenWelcome: () -> Unit, onBack: () -> Unit) {
 /** Como o app trata os dados. Porte do `PrivacyView` do iOS, com os textos do Android. */
 @Composable
 fun PrivacyScreen(onBack: () -> Unit) {
-    val dark = isSystemInDarkTheme()
+    val dark = isAppInDarkTheme()
     SettingsScrollPage(stringResource(R.string.settings_privacy_title), onBack) {
         InfoCard(
             icon = Icons.Filled.Lock,

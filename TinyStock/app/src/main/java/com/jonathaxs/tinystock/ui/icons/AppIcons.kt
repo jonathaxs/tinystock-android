@@ -207,6 +207,64 @@ object AppIcons {
         }
     }
 
+    /** Equivale ao "circle.lefthalf.filled" do iOS: contorno do circulo com a metade esquerda cheia. */
+    val HalfCircle: ImageVector by lazy {
+        fillAndStrokeIcon(
+            "HalfCircle",
+            fill = {
+                moveTo(12f, 3.5f)
+                arcTo(8.5f, 8.5f, 0f, false, false, 12f, 20.5f)
+                close()
+            },
+            stroke = { circle(12f, 12f, 8.5f) },
+        )
+    }
+
+    /** Equivale ao "iphone" do iOS: aparelho de pe com a ilha no topo. */
+    val Phone: ImageVector by lazy {
+        strokeIcon("Phone") {
+            moveTo(9f, 2.8f)
+            horizontalLineTo(15f)
+            arcToRelative(2.5f, 2.5f, 0f, false, true, 2.5f, 2.5f)
+            verticalLineTo(18.7f)
+            arcToRelative(2.5f, 2.5f, 0f, false, true, -2.5f, 2.5f)
+            horizontalLineTo(9f)
+            arcToRelative(2.5f, 2.5f, 0f, false, true, -2.5f, -2.5f)
+            verticalLineTo(5.3f)
+            arcToRelative(2.5f, 2.5f, 0f, false, true, 2.5f, -2.5f)
+            close()
+            moveTo(10.8f, 5.6f)
+            horizontalLineTo(13.2f)
+        }
+    }
+
+    /** Equivale ao "sun.max.fill" do iOS: circulo cheio com oito raios. */
+    val Sun: ImageVector by lazy {
+        fillAndStrokeIcon(
+            "Sun",
+            fill = { circle(12f, 12f, 4.2f) },
+            stroke = {
+                for (i in 0 until 8) {
+                    val angle = Math.toRadians(i * 45.0)
+                    val cos = kotlin.math.cos(angle).toFloat()
+                    val sin = kotlin.math.sin(angle).toFloat()
+                    moveTo(12f + 6.8f * cos, 12f + 6.8f * sin)
+                    lineTo(12f + 9.2f * cos, 12f + 9.2f * sin)
+                }
+            },
+        )
+    }
+
+    /** Equivale ao "moon.fill" do iOS: lua crescente cheia. */
+    val Moon: ImageVector by lazy {
+        icon("Moon") {
+            moveTo(9.62f, 5.12f)
+            arcTo(8f, 8f, 0f, true, false, 18.88f, 14.38f)
+            arcTo(7f, 7f, 0f, false, true, 9.62f, 5.12f)
+            close()
+        }
+    }
+
     /** Equivale ao "hammer.fill" do iOS: cabo inclinado e a cabeca atravessada, preenchidos. */
     val Hammer: ImageVector by lazy {
         icon("Hammer") {
@@ -451,6 +509,29 @@ object AppIcons {
             strokeLineCap = StrokeCap.Round,
             strokeLineJoin = StrokeJoin.Round,
             pathBuilder = pathBuilder,
+        )
+    }.build()
+
+    /** Icone com uma parte cheia e outra so em contorno (ex: o sol, cheio no meio e raios em linha). */
+    private fun fillAndStrokeIcon(
+        name: String,
+        fill: androidx.compose.ui.graphics.vector.PathBuilder.() -> Unit,
+        stroke: androidx.compose.ui.graphics.vector.PathBuilder.() -> Unit,
+    ): ImageVector = ImageVector.Builder(
+        name = name,
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f,
+    ).apply {
+        path(fill = SolidColor(Color.Black), pathBuilder = fill)
+        path(
+            fill = null,
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 1.9f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+            pathBuilder = stroke,
         )
     }.build()
 

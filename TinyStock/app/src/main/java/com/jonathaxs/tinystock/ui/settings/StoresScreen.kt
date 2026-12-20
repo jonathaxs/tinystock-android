@@ -1,7 +1,6 @@
 package com.jonathaxs.tinystock.ui.settings
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -65,6 +64,7 @@ import com.jonathaxs.tinystock.ui.components.isLargeFont
 import com.jonathaxs.tinystock.ui.icons.AppIcons
 import com.jonathaxs.tinystock.ui.products.FormError
 import com.jonathaxs.tinystock.ui.theme.color
+import com.jonathaxs.tinystock.ui.theme.isAppInDarkTheme
 import java.text.NumberFormat
 import java.util.UUID
 
@@ -93,7 +93,7 @@ fun StoresScreen(
     val archivedStores by viewModel.archivedStores.collectAsStateWithLifecycle()
     val trashedStores by viewModel.trashedStores.collectAsStateWithLifecycle()
     val accent = MaterialTheme.colorScheme.primary
-    val dark = isSystemInDarkTheme()
+    val dark = isAppInDarkTheme()
 
     AppPage(stringResource(R.string.stores_title), onBack) {
         LazyColumn(

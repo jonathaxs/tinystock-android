@@ -2,7 +2,6 @@ package com.jonathaxs.tinystock.ui.settings
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -24,6 +23,7 @@ import com.jonathaxs.tinystock.ui.components.AppPage
 import com.jonathaxs.tinystock.ui.components.AppStyle
 import com.jonathaxs.tinystock.ui.icons.AppIcons
 import com.jonathaxs.tinystock.ui.theme.color
+import com.jonathaxs.tinystock.ui.theme.isAppInDarkTheme
 import java.util.UUID
 
 /**
@@ -43,7 +43,7 @@ fun BackupSettingsScreen(
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) viewModel.read(uri)
     }
-    val blue = AppAccentColor.Blue.color(isSystemInDarkTheme())
+    val blue = AppAccentColor.Blue.color(isAppInDarkTheme())
 
     AppPage(stringResource(R.string.settings_backup_title), onBack) {
         Column(

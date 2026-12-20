@@ -2,7 +2,6 @@ package com.jonathaxs.tinystock.ui.calendar
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,12 +43,13 @@ import com.jonathaxs.tinystock.core.service.SalesOrderSchedule
 import com.jonathaxs.tinystock.ui.components.CircleIcon
 import com.jonathaxs.tinystock.ui.components.isLargeFont
 import com.jonathaxs.tinystock.ui.theme.color
-import kotlinx.coroutines.launch
+import com.jonathaxs.tinystock.ui.theme.isAppInDarkTheme
 import java.math.BigDecimal
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlinx.coroutines.launch
 
 internal val headline @Composable get() = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
 internal val subheadline @Composable get() = MaterialTheme.typography.bodyMedium
@@ -83,7 +83,7 @@ internal fun SwipeableOrderRow(
     onAdvance: (OrderQuickAction) -> Unit,
     onCancel: () -> Unit,
 ) {
-    val dark = isSystemInDarkTheme()
+    val dark = isAppInDarkTheme()
     val action = OrderPresentation.quickAction(order, dark)
     val canCancel = OrderPresentation.canCancel(order)
     val state = rememberSwipeToDismissBoxState()
@@ -147,7 +147,7 @@ private fun SwipeBackground(icon: ImageVector, title: String, color: Color, alig
 
 @Composable
 private fun OrderRowContent(order: SalesOrder, selectedDate: LocalDate?, now: Instant, zone: ZoneId) {
-    val symbol = statusSymbol(order.status, isSystemInDarkTheme())
+    val symbol = statusSymbol(order.status, isAppInDarkTheme())
     if (isLargeFont()) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             CircleIcon(symbol.icon, symbol.color)
@@ -201,7 +201,7 @@ private fun MainInformation(order: SalesOrder, selectedDate: LocalDate?, now: In
             SmallLabel(Icons.Filled.DateRange, deadline, MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (SalesOrderSchedule.isOverdue(order, now, zone)) {
-            SmallLabel(Icons.Filled.Warning, stringResource(R.string.order_calendar_overdueBadge), AppAccentColor.Red.color(isSystemInDarkTheme()), bold = true)
+            SmallLabel(Icons.Filled.Warning, stringResource(R.string.order_calendar_overdueBadge), AppAccentColor.Red.color(isAppInDarkTheme()), bold = true)
         }
     }
 }

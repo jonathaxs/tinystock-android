@@ -6,12 +6,12 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -50,6 +49,7 @@ import com.jonathaxs.tinystock.ui.components.CircleIcon
 import com.jonathaxs.tinystock.ui.components.StoreImage
 import com.jonathaxs.tinystock.ui.icons.AppIcons
 import com.jonathaxs.tinystock.ui.theme.color
+import com.jonathaxs.tinystock.ui.theme.isAppInDarkTheme
 
 /**
  * Paginas dos Ajustes, na ordem da lista. Porte do `SettingsPage` do iOS; o Calendario do iPhone vira a
@@ -60,7 +60,7 @@ enum class SettingsPage(val titleRes: Int) {
     Notifications(R.string.notifications_title),
     Calendar(R.string.settings_calendar_title),
     Backup(R.string.settings_backup_title),
-    Colors(R.string.settings_color_title),
+    Colors(R.string.settings_appearance_title),
     About(R.string.settings_about_title),
     Privacy(R.string.settings_privacy_title);
 
@@ -70,7 +70,7 @@ enum class SettingsPage(val titleRes: Int) {
             Notifications -> Icons.Filled.Notifications
             Calendar -> Icons.Filled.DateRange
             Backup -> AppIcons.Drive
-            Colors -> AppIcons.Palette
+            Colors -> AppIcons.HalfCircle
             About -> Icons.Filled.Info
             Privacy -> Icons.Filled.Lock
         }
@@ -117,7 +117,8 @@ fun SettingsScreen(selectedStore: StoreProfile?, onOpen: (SettingsPage) -> Unit,
                 }
             }
             item("appearance") {
-                Section(stringResource(R.string.settings_section_appearance), accent) {
+                // Secao Visual: pagina Aparencia (modo claro/escuro e cor de destaque), como no iOS.
+                Section(stringResource(R.string.settings_section_visual), accent) {
                     listOf { PageRow(SettingsPage.Colors, onOpen) }
                 }
             }
@@ -171,7 +172,7 @@ private fun SettingsRow(
 
 @Composable
 private fun PageRow(page: SettingsPage, onOpen: (SettingsPage) -> Unit) {
-    val dark = isSystemInDarkTheme()
+    val dark = isAppInDarkTheme()
     SettingsRow(onClick = { onOpen(page) }) {
         CircleIcon(page.icon, page.color(dark))
         Text(stringResource(page.titleRes), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
@@ -202,7 +203,7 @@ private fun LanguageRow(onClick: () -> Unit) {
         trailing = AppIcons.OpenExternal,
         onClickLabel = stringResource(R.string.settings_language_hint),
     ) {
-        CircleIcon(AppIcons.Globe, AppAccentColor.Blue.color(isSystemInDarkTheme()))
+        CircleIcon(AppIcons.Globe, AppAccentColor.Blue.color(isAppInDarkTheme()))
         Text(stringResource(R.string.settings_language), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
     }
 }

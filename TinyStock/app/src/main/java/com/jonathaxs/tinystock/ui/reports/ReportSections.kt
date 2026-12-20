@@ -2,15 +2,14 @@ package com.jonathaxs.tinystock.ui.reports
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -43,6 +42,7 @@ import com.jonathaxs.tinystock.R
 import com.jonathaxs.tinystock.core.format.CurrencyFormatter
 import com.jonathaxs.tinystock.core.model.AppAccentColor
 import com.jonathaxs.tinystock.core.model.SalesChannel
+import com.jonathaxs.tinystock.core.model.SalesOrderStatus
 import com.jonathaxs.tinystock.core.report.SalesOrderChannelSummary
 import com.jonathaxs.tinystock.core.report.SalesOrderOperationalSummary
 import com.jonathaxs.tinystock.core.report.SalesOrderProductRanking
@@ -50,15 +50,15 @@ import com.jonathaxs.tinystock.core.report.SalesOrderReportDay
 import com.jonathaxs.tinystock.core.report.SalesOrderReportQueue
 import com.jonathaxs.tinystock.core.report.SalesOrderReportSummary
 import com.jonathaxs.tinystock.core.report.SalesOrderReportTotals
+import com.jonathaxs.tinystock.ui.calendar.CalendarOrderFilter
 import com.jonathaxs.tinystock.ui.components.AppGroupedCard
 import com.jonathaxs.tinystock.ui.components.AppSectionLabel
-import com.jonathaxs.tinystock.core.model.SalesOrderStatus
-import com.jonathaxs.tinystock.ui.calendar.CalendarOrderFilter
 import com.jonathaxs.tinystock.ui.components.CircleIcon
-import com.jonathaxs.tinystock.ui.components.isLargeFont
 import com.jonathaxs.tinystock.ui.components.appCard
+import com.jonathaxs.tinystock.ui.components.isLargeFont
 import com.jonathaxs.tinystock.ui.icons.AppIcons
 import com.jonathaxs.tinystock.ui.theme.color
+import com.jonathaxs.tinystock.ui.theme.isAppInDarkTheme
 import java.math.BigDecimal
 import java.text.NumberFormat
 import java.time.ZoneId
@@ -128,7 +128,7 @@ private fun <T> GroupedRows(items: List<T>, dividerInset: Dp = 16.dp, row: @Comp
 
 @Composable
 internal fun OperationSection(operations: SalesOrderOperationalSummary, onOpenCalendar: (CalendarOrderFilter) -> Unit) {
-    val dark = isSystemInDarkTheme()
+    val dark = isAppInDarkTheme()
     ReportSection(stringResource(R.string.reports_operation_title)) {
         AppGroupedCard(
             rows = listOf(
@@ -144,7 +144,7 @@ internal fun OperationSection(operations: SalesOrderOperationalSummary, onOpenCa
 
 @Composable
 internal fun ReceivedSection(totals: SalesOrderReportTotals) {
-    val dark = isSystemInDarkTheme()
+    val dark = isAppInDarkTheme()
     val metrics = listOf(
         Metric(stringResource(R.string.reports_metric_revenue), totals.revenue.currencyText(), AppIcons.Money, ReportColors.green(dark)),
         Metric(
@@ -211,7 +211,7 @@ internal fun DailySection(groups: List<SalesOrderReportDay>, zone: ZoneId) {
 
 @Composable
 internal fun ActivitySection(summary: SalesOrderReportSummary) {
-    val dark = isSystemInDarkTheme()
+    val dark = isAppInDarkTheme()
     ReportSection(stringResource(R.string.reports_activity_title)) {
         AppGroupedCard(
             rows = listOf(
@@ -384,7 +384,7 @@ private fun RevenueText(value: BigDecimal, textAlign: TextAlign? = null) {
 /** Linha com titulo, pedidos, total e lucro. Usada por canal e por dia. */
 @Composable
 private fun FinancialRow(title: String, subtitle: String, revenue: BigDecimal, profitText: String, profit: BigDecimal) {
-    val profitColor = if (profit.signum() < 0) ReportColors.red(isSystemInDarkTheme()) else MaterialTheme.colorScheme.onSurfaceVariant
+    val profitColor = if (profit.signum() < 0) ReportColors.red(isAppInDarkTheme()) else MaterialTheme.colorScheme.onSurfaceVariant
     val large = isLargeFont()
     val info = @Composable {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

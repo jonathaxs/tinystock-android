@@ -1,17 +1,7 @@
 package com.jonathaxs.tinystock.ui.calendar
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import android.content.Context
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.Role
-import com.jonathaxs.tinystock.core.model.OrderCalendarEventKind
-import com.jonathaxs.tinystock.core.service.OrderCalendarExportPlanner
-import com.jonathaxs.tinystock.ui.components.CircleIcon
-import com.jonathaxs.tinystock.ui.icons.AppIcons
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,7 +25,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -43,15 +38,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jonathaxs.tinystock.R
 import com.jonathaxs.tinystock.core.model.AppAccentColor
+import com.jonathaxs.tinystock.core.model.OrderCalendarEventKind
 import com.jonathaxs.tinystock.core.model.OrderFulfillment
 import com.jonathaxs.tinystock.core.model.SalesOrder
+import com.jonathaxs.tinystock.core.service.OrderCalendarExportPlanner
 import com.jonathaxs.tinystock.ui.components.AppCircleButton
 import com.jonathaxs.tinystock.ui.components.AppGroupedCard
 import com.jonathaxs.tinystock.ui.components.AppSecondaryButton
 import com.jonathaxs.tinystock.ui.components.AppSectionLabel
 import com.jonathaxs.tinystock.ui.components.AppStyle
+import com.jonathaxs.tinystock.ui.components.CircleIcon
 import com.jonathaxs.tinystock.ui.components.isLargeFont
+import com.jonathaxs.tinystock.ui.icons.AppIcons
 import com.jonathaxs.tinystock.ui.theme.color
+import com.jonathaxs.tinystock.ui.theme.isAppInDarkTheme
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.ZoneId
@@ -71,7 +71,7 @@ internal fun OrderDetail(
     onAdvance: (OrderQuickAction) -> Unit,
     onCancel: () -> Unit,
 ) {
-    val dark = isSystemInDarkTheme()
+    val dark = isAppInDarkTheme()
     val action = OrderPresentation.quickAction(order, dark)
     val context = LocalContext.current
     val drafts = if (showsCalendarExport) OrderCalendarExportPlanner.drafts(order, storeName, zone) else emptyList()

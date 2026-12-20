@@ -9,7 +9,6 @@ import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -62,9 +61,10 @@ import com.jonathaxs.tinystock.ui.components.AppStyle
 import com.jonathaxs.tinystock.ui.icons.AppIcons
 import com.jonathaxs.tinystock.ui.products.SwitchRow
 import com.jonathaxs.tinystock.ui.theme.color
-import kotlinx.coroutines.launch
+import com.jonathaxs.tinystock.ui.theme.isAppInDarkTheme
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.launch
 
 /** Recuo do divisor nas linhas sem icone. */
 private val PlainDividerInset = 16.dp
@@ -106,7 +106,7 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
     val settings = state.settings
     val enabled = settings.isEnabled
     val busy = isRequestingPermission || !state.isLoaded
-    val dark = isSystemInDarkTheme()
+    val dark = isAppInDarkTheme()
 
     AppPage(stringResource(R.string.notifications_title), onBack) {
         Column(

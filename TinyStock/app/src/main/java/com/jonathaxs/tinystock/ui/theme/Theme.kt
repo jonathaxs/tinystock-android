@@ -9,6 +9,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -44,6 +45,13 @@ private val DarkColors = darkColorScheme(
     outlineVariant = SeparatorDark,
 )
 
+/** Se o app esta escuro agora: segue o modo escolhido em Aparencia, nao so o do sistema. */
+val LocalIsDarkTheme = staticCompositionLocalOf { false }
+
+/** Use no lugar de `isSystemInDarkTheme()` dentro do app, para respeitar o modo claro/escuro fixo. */
+@Composable
+fun isAppInDarkTheme(): Boolean = LocalIsDarkTheme.current
+
 /**
  * Tema do app. Sem cores dinamicas do sistema: o TinyStock tem a propria cor de destaque, que vira o
  * `primary` (botoes, switches, links), como o tint do iOS.
@@ -78,6 +86,10 @@ fun TinyStockTheme(
 
     MaterialTheme(colorScheme = colorScheme, typography = Typography) {
         // Texto e icones fora de uma Surface usam esta cor (sem isso o Compose usa preto, invisivel no escuro).
-        CompositionLocalProvider(LocalContentColor provides colorScheme.onBackground, content = content)
+        CompositionLocalProvider(
+            LocalContentColor provides colorScheme.onBackground,
+            LocalIsDarkTheme provides darkTheme,
+            content = content,
+        )
     }
 }

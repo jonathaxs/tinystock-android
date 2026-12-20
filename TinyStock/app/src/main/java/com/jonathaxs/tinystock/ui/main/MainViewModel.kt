@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.jonathaxs.tinystock.R
 import com.jonathaxs.tinystock.container
 import com.jonathaxs.tinystock.core.model.AppAccentColor
+import com.jonathaxs.tinystock.core.model.AppearanceMode
 import com.jonathaxs.tinystock.core.model.OrderReminderRoute
 import com.jonathaxs.tinystock.core.model.StoreProfile
 import com.jonathaxs.tinystock.core.service.StoreProfileService
@@ -51,6 +52,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     val accentColor: StateFlow<AppAccentColor> = preferences.accentColor
         .stateIn(viewModelScope, SharingStarted.Eagerly, AppAccentColor.Default)
+
+    val appearanceMode: StateFlow<AppearanceMode> = preferences.appearanceMode
+        .stateIn(viewModelScope, SharingStarted.Eagerly, AppearanceMode.Default)
 
     val launchState: StateFlow<LaunchState> = combine(bootstrapped, preferences.didCompleteWelcome) { ok, done ->
         when (ok) {
@@ -187,6 +191,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setAccentColor(color: AppAccentColor) {
         viewModelScope.launch { preferences.setAccentColor(color) }
+    }
+
+    fun setAppearanceMode(mode: AppearanceMode) {
+        viewModelScope.launch { preferences.setAppearanceMode(mode) }
     }
 
     fun setCalendarExportEnabled(value: Boolean) {
