@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">Cópias de segurança</string>
     <string name="settings_privacy_icloud_message">O TinyStock não tem nuvem própria. Uma cópia de segurança só sai do dispositivo quando exporta o ficheiro e escolhe onde o guardar. O Android também pode incluir os dados da app na cópia de segurança da sua Conta Google, de acordo com as definições do dispositivo.</string>
     <string name="settings_privacy_notifications_message">Os lembretes de encomendas são agendados localmente pelo Android. A permissão e a entrega das notificações são controladas nas definições do Android.</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">Para adicionar um widget, toque sem soltar no ecrã principal, toque em Widgets e procure o TinyStock.</string>
 </resources>

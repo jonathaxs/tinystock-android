@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">Permitido</string>
     <string name="welcome_ready_denied">Denegado</string>
     <string name="a11y_welcome_progress">Paso %1$d de %2$d</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_stock_name">Inventario</string>
+    <string name="widgets_stock_description">La caja de tu tienda: productos, inventario y pedidos abiertos.</string>
+    <string name="widgets_orders_name">Pedidos</string>
+    <string name="widgets_orders_description">Próximos plazos de producción y envío.</string>
+    <string name="widgets_orders_empty">Sin plazos próximos</string>
+    <string name="widgets_orders_more">+%d más</string>
+    <string name="widgets_background_header">Fondo</string>
+    <string name="widgets_background_mode_system">Predeterminado</string>
+    <string name="widgets_background_mode_accent">Color destacado</string>
+    <string name="widgets_background_mode_custom">Personalizado</string>
+    <string name="widgets_background_footer_system">Sigue al sistema, claro u oscuro.</string>
+    <string name="widgets_background_footer_accent">Usa el color destacado de la app.</string>
+    <string name="widgets_background_footer_custom">Elige cualquier color para el fondo.</string>
+    <string name="widgets_background_picker">Color</string>
+    <string name="widgets_background_hint">Toca para usar este fondo.</string>
 </resources>

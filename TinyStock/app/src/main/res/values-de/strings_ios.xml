@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">Erlaubt</string>
     <string name="welcome_ready_denied">Abgelehnt</string>
     <string name="a11y_welcome_progress">Schritt %1$d von %2$d</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_stock_name">Bestand</string>
+    <string name="widgets_stock_description">Deine Shop-Box: Produkte, Bestand und offene Bestellungen.</string>
+    <string name="widgets_orders_name">Bestellungen</string>
+    <string name="widgets_orders_description">Nächste Produktions- und Versandfristen.</string>
+    <string name="widgets_orders_empty">Keine anstehenden Fristen</string>
+    <string name="widgets_orders_more">+%d weitere</string>
+    <string name="widgets_background_header">Hintergrund</string>
+    <string name="widgets_background_mode_system">Standard</string>
+    <string name="widgets_background_mode_accent">Akzentfarbe</string>
+    <string name="widgets_background_mode_custom">Eigene Farbe</string>
+    <string name="widgets_background_footer_system">Folgt dem System, hell oder dunkel.</string>
+    <string name="widgets_background_footer_accent">Nutzt die Akzentfarbe der App.</string>
+    <string name="widgets_background_footer_custom">Wähle eine beliebige Farbe für den Hintergrund.</string>
+    <string name="widgets_background_picker">Farbe</string>
+    <string name="widgets_background_hint">Tippen, um diesen Hintergrund zu verwenden.</string>
 </resources>

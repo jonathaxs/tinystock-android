@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">허용됨</string>
     <string name="welcome_ready_denied">거부됨</string>
     <string name="a11y_welcome_progress">총 %2$d단계 중 %1$d단계</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">위젯</string>
+    <string name="widgets_stock_name">재고</string>
+    <string name="widgets_stock_description">내 스토어 박스: 상품, 재고, 진행 중인 주문.</string>
+    <string name="widgets_orders_name">주문</string>
+    <string name="widgets_orders_description">다가오는 제작 및 발송 마감일.</string>
+    <string name="widgets_orders_empty">예정된 마감일이 없습니다</string>
+    <string name="widgets_orders_more">외 %d건</string>
+    <string name="widgets_background_header">배경</string>
+    <string name="widgets_background_mode_system">기본</string>
+    <string name="widgets_background_mode_accent">강조 색상</string>
+    <string name="widgets_background_mode_custom">직접 설정</string>
+    <string name="widgets_background_footer_system">시스템의 라이트 또는 다크 모드를 따릅니다.</string>
+    <string name="widgets_background_footer_accent">앱의 강조 색상을 사용합니다.</string>
+    <string name="widgets_background_footer_custom">원하는 배경 색상을 선택하세요.</string>
+    <string name="widgets_background_picker">색상</string>
+    <string name="widgets_background_hint">탭하여 이 배경을 적용합니다.</string>
 </resources>

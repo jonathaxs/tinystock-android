@@ -70,4 +70,7 @@ interface TinyStockStore {
 
     /** Avisa quando lojas ou pedidos de qualquer loja mudam (para renovar os lembretes). */
     fun observeReminderChanges(): Flow<Unit>
+
+    /** Qualquer mudanca em lojas, produtos, variacoes ou pedidos; os widgets se redesenham. */
+    fun observeWidgetChanges(): Flow<Unit>
 }

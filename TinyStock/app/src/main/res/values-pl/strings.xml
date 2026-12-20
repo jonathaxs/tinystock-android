@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">Kopie zapasowe</string>
     <string name="settings_privacy_icloud_message">TinyStock nie ma własnej chmury. Kopia zapasowa opuszcza urządzenie tylko wtedy, gdy wyeksportujesz plik i wybierzesz, gdzie go zapisać. System Android może też uwzględniać dane aplikacji w kopii zapasowej Twojego konta Google, zgodnie z ustawieniami urządzenia.</string>
     <string name="settings_privacy_notifications_message">Przypomnienia o zamówieniach są planowane lokalnie przez system Android. Uprawnienia i dostarczanie powiadomień kontrolujesz w ustawieniach systemu Android.</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">Aby dodać widżet, dotknij i przytrzymaj ekran główny, stuknij Widżety i znajdź TinyStock.</string>
 </resources>

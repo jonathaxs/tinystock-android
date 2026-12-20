@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">Sikkerhetskopier</string>
     <string name="settings_privacy_icloud_message">TinyStock har ingen egen skytjeneste. En sikkerhetskopi forlater bare enheten når du eksporterer filen og velger hvor den skal lagres. Android kan også ta med appdataene i sikkerhetskopien for Google-kontoen din, avhengig av enhetsinnstillingene.</string>
     <string name="settings_privacy_notifications_message">Påminnelser om bestillinger planlegges lokalt av Android. Tillatelse og levering av varslinger styres i Android-innstillingene.</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">For å legge til en widget trykker og holder du på startskjermen, trykker på Moduler og ser etter TinyStock.</string>
 </resources>

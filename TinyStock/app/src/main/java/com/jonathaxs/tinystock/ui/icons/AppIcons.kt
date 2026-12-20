@@ -120,6 +120,30 @@ object AppIcons {
         }
     }
 
+    /** Equivale ao "square.on.square" do iOS: dois quadrados, um atras do outro (pagina Widgets). */
+    val Widgets: ImageVector by lazy {
+        strokeIcon("Widgets") {
+            moveTo(8f, 8f)
+            verticalLineToRelative(-3f)
+            arcToRelative(1.5f, 1.5f, 0f, false, true, 1.5f, -1.5f)
+            horizontalLineToRelative(9.5f)
+            arcToRelative(1.5f, 1.5f, 0f, false, true, 1.5f, 1.5f)
+            verticalLineToRelative(9.5f)
+            arcToRelative(1.5f, 1.5f, 0f, false, true, -1.5f, 1.5f)
+            horizontalLineToRelative(-3f)
+            moveTo(4.5f, 8f)
+            horizontalLineToRelative(10f)
+            arcToRelative(1.5f, 1.5f, 0f, false, true, 1.5f, 1.5f)
+            verticalLineToRelative(10f)
+            arcToRelative(1.5f, 1.5f, 0f, false, true, -1.5f, 1.5f)
+            horizontalLineToRelative(-10f)
+            arcToRelative(1.5f, 1.5f, 0f, false, true, -1.5f, -1.5f)
+            verticalLineToRelative(-10f)
+            arcToRelative(1.5f, 1.5f, 0f, false, true, 1.5f, -1.5f)
+            close()
+        }
+    }
+
     /** Equivale ao "list.bullet" do iOS: tres linhas com um ponto na frente. */
     val ListBullet: ImageVector by lazy {
         strokeIcon("ListBullet") {

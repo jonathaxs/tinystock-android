@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.jonathaxs.tinystock.notifications.ReminderNotifications
 import com.jonathaxs.tinystock.ui.main.TinyStockApp
+import com.jonathaxs.tinystock.widget.WidgetLink
 
 class MainActivity : ComponentActivity() {
 
@@ -14,7 +15,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         // Recriada (ex.: giro da tela) com o mesmo intent: o toque no lembrete ja foi tratado.
-        if (savedInstanceState == null) handleReminder(intent)
+        if (savedInstanceState == null) {
+            handleReminder(intent)
+            handleWidget(intent)
+        }
         setContent { TinyStockApp() }
     }
 
@@ -22,6 +26,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleReminder(intent)
+        handleWidget(intent)
     }
 
     override fun onResume() {
@@ -34,5 +39,11 @@ class MainActivity : ComponentActivity() {
         val route = ReminderNotifications.route(intent) ?: return
         ReminderNotifications.consume(intent)
         (application as TinyStockApplication).container.reminders.open(route)
+    }
+
+    /** Toque num widget: Inicio ou Calendario, como o `onOpenURL` do iOS. */
+    private fun handleWidget(intent: Intent?) {
+        val link = WidgetLink.from(intent) ?: return
+        (application as TinyStockApplication).container.widgetLink.value = link
     }
 }

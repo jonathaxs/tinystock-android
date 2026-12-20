@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">バックアップ</string>
     <string name="settings_privacy_icloud_message">TinyStockには独自のクラウドがありません。バックアップはファイルを書き出して保存先を選んだときだけ端末の外に出ます。端末の設定によっては、AndroidがGoogleアカウントのバックアップにアプリデータを含める場合があります。</string>
     <string name="settings_privacy_notifications_message">注文リマインダーはAndroidによって端末内でスケジュールされます。通知の許可と配信はAndroidの設定で管理されます。</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">ウィジェットを追加するには、ホーム画面を長押しして「ウィジェット」をタップし、TinyStockを探してください。</string>
 </resources>

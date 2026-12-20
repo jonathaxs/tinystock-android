@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">Respaldos</string>
     <string name="settings_privacy_icloud_message">TinyStock no tiene una nube propia. Un respaldo solo sale del dispositivo cuando exportas el archivo y eliges dónde guardarlo. Android también puede incluir los datos de la app en el respaldo de tu cuenta de Google, según la configuración del dispositivo.</string>
     <string name="settings_privacy_notifications_message">Android programa los recordatorios de pedidos localmente. El permiso y la entrega de las notificaciones se controlan en la configuración de Android.</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">Para agregar un widget, mantén presionada la pantalla principal, toca Widgets y busca TinyStock.</string>
 </resources>

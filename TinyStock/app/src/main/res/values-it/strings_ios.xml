@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">Consentito</string>
     <string name="welcome_ready_denied">Negato</string>
     <string name="a11y_welcome_progress">Passaggio %1$d di %2$d</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widget</string>
+    <string name="widgets_stock_name">Scorte</string>
+    <string name="widgets_stock_description">La scatola del tuo negozio: prodotti, scorte e ordini aperti.</string>
+    <string name="widgets_orders_name">Ordini</string>
+    <string name="widgets_orders_description">Prossime scadenze di produzione e spedizione.</string>
+    <string name="widgets_orders_empty">Nessuna scadenza in arrivo</string>
+    <string name="widgets_orders_more">+%d in più</string>
+    <string name="widgets_background_header">Sfondo</string>
+    <string name="widgets_background_mode_system">Predefinito</string>
+    <string name="widgets_background_mode_accent">Colore di accento</string>
+    <string name="widgets_background_mode_custom">Personalizzato</string>
+    <string name="widgets_background_footer_system">Segue il sistema, chiaro o scuro.</string>
+    <string name="widgets_background_footer_accent">Usa il colore di accento dell\'app.</string>
+    <string name="widgets_background_footer_custom">Scegli qualsiasi colore per lo sfondo.</string>
+    <string name="widgets_background_picker">Colore</string>
+    <string name="widgets_background_hint">Tocca per usare questo sfondo.</string>
 </resources>

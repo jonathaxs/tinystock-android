@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">Backupuri</string>
     <string name="settings_privacy_icloud_message">TinyStock nu are un cloud propriu. Un backup părăsește dispozitivul doar când exporți fișierul și alegi unde să îl păstrezi. De asemenea, Android poate include datele aplicației în backupul contului tău Google, conform setărilor dispozitivului.</string>
     <string name="settings_privacy_notifications_message">Mementourile pentru comenzi sunt programate local de Android. Permisiunea și livrarea notificărilor sunt controlate în setările Android.</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">Pentru a adăuga un widget, atinge și ține apăsat pe ecranul de pornire, atinge Widgeturi și caută TinyStock.</string>
 </resources>

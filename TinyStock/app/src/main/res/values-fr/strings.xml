@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">Sauvegardes</string>
     <string name="settings_privacy_icloud_message">TinyStock n\'a pas son propre stockage en ligne. Une sauvegarde ne quitte l\'appareil que lorsque vous exportez le fichier et choisissez où le conserver. Android peut également inclure les données de l\'app dans la sauvegarde de votre compte Google, selon les paramètres de l\'appareil.</string>
     <string name="settings_privacy_notifications_message">Les rappels de commandes sont programmés localement par Android. L\'autorisation et la distribution des notifications se gèrent dans les paramètres Android.</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">Pour ajouter un widget, appuyez longuement sur l\'écran d\'accueil, touchez Widgets et cherchez TinyStock.</string>
 </resources>

@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">Säkerhetskopior</string>
     <string name="settings_privacy_icloud_message">TinyStock har ingen egen molntjänst. En säkerhetskopia lämnar bara enheten när du exporterar filen och väljer var du vill spara den. Android kan också inkludera appdata i säkerhetskopieringen för ditt Google-konto, beroende på enhetens inställningar.</string>
     <string name="settings_privacy_notifications_message">Beställningspåminnelser schemaläggs lokalt av Android. Behörighet och leverans av notiser styrs i Android-inställningarna.</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">Lägg till en widget genom att trycka och hålla på startskärmen, trycka på Widgetar och leta efter TinyStock.</string>
 </resources>

@@ -28,6 +28,32 @@
             </intent-filter>
         </activity>
 
+        <!-- Widget "Estoque" (Glance): a caixa da Inicio. -->
+        <receiver
+            android:name=".widget.StockWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widgets_stock_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/stock_widget_info" />
+        </receiver>
+
+        <!-- Widget "Pedidos" (Glance): os proximos prazos. -->
+        <receiver
+            android:name=".widget.OrdersWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widgets_orders_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/orders_widget_info" />
+        </receiver>
+
         <!-- Hora ou fuso mudou: refaz a fila de lembretes. -->
         <receiver
             android:name=".notifications.ReminderClockReceiver"

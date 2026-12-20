@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">백업</string>
     <string name="settings_privacy_icloud_message">TinyStock은 자체 클라우드를 사용하지 않습니다. 백업은 파일을 내보내 저장 위치를 선택할 때만 기기 외부로 이동합니다. 또한 기기 설정에 따라 Android가 앱 데이터를 Google 계정 백업에 포함할 수 있습니다.</string>
     <string name="settings_privacy_notifications_message">주문 알림은 Android에서 기기 내에 예약됩니다. 알림 권한과 전달 방식은 Android 설정에서 관리합니다.</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">위젯을 추가하려면 홈 화면을 길게 터치한 다음 \'위젯\'을 탭하고 TinyStock을 찾으세요.</string>
 </resources>

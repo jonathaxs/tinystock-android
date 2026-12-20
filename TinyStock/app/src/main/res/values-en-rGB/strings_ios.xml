@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">Allowed</string>
     <string name="welcome_ready_denied">Denied</string>
     <string name="a11y_welcome_progress">Step %1$d of %2$d</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_stock_name">Stock</string>
+    <string name="widgets_stock_description">Your store\'s box: products, stock and open orders.</string>
+    <string name="widgets_orders_name">Orders</string>
+    <string name="widgets_orders_description">Next production and shipping deadlines.</string>
+    <string name="widgets_orders_empty">No deadlines ahead</string>
+    <string name="widgets_orders_more">+%d more</string>
+    <string name="widgets_background_header">Background</string>
+    <string name="widgets_background_mode_system">Default</string>
+    <string name="widgets_background_mode_accent">Accent colour</string>
+    <string name="widgets_background_mode_custom">Custom</string>
+    <string name="widgets_background_footer_system">Follows the system, light or dark.</string>
+    <string name="widgets_background_footer_accent">Uses the app\'s accent colour.</string>
+    <string name="widgets_background_footer_custom">Pick any colour for the background.</string>
+    <string name="widgets_background_picker">Colour</string>
+    <string name="widgets_background_hint">Tap to use this background.</string>
 </resources>

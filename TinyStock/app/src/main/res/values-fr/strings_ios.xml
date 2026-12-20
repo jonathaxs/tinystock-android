@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">Autorisé</string>
     <string name="welcome_ready_denied">Refusé</string>
     <string name="a11y_welcome_progress">Étape %1$d sur %2$d</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_stock_name">Stock</string>
+    <string name="widgets_stock_description">La boîte de votre boutique : produits, stock et commandes en cours.</string>
+    <string name="widgets_orders_name">Commandes</string>
+    <string name="widgets_orders_description">Prochaines échéances de production et d\'expédition.</string>
+    <string name="widgets_orders_empty">Aucune échéance à venir</string>
+    <string name="widgets_orders_more">+%d de plus</string>
+    <string name="widgets_background_header">Arrière-plan</string>
+    <string name="widgets_background_mode_system">Par défaut</string>
+    <string name="widgets_background_mode_accent">Couleur d\'accentuation</string>
+    <string name="widgets_background_mode_custom">Personnalisé</string>
+    <string name="widgets_background_footer_system">Suit le système, clair ou sombre.</string>
+    <string name="widgets_background_footer_accent">Utilise la couleur d\'accentuation de l\'app.</string>
+    <string name="widgets_background_footer_custom">Choisissez n\'importe quelle couleur pour l\'arrière-plan.</string>
+    <string name="widgets_background_picker">Couleur</string>
+    <string name="widgets_background_hint">Touchez pour utiliser cet arrière-plan.</string>
 </resources>

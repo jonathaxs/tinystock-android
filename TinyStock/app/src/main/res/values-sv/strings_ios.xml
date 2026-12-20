@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">Tillåtet</string>
     <string name="welcome_ready_denied">Nekat</string>
     <string name="a11y_welcome_progress">Steg %1$d av %2$d</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widgetar</string>
+    <string name="widgets_stock_name">Lager</string>
+    <string name="widgets_stock_description">Butikens låda: produkter, lager och öppna beställningar.</string>
+    <string name="widgets_orders_name">Beställningar</string>
+    <string name="widgets_orders_description">Kommande tidsfrister för produktion och leverans.</string>
+    <string name="widgets_orders_empty">Inga kommande tidsfrister</string>
+    <string name="widgets_orders_more">+%d till</string>
+    <string name="widgets_background_header">Bakgrund</string>
+    <string name="widgets_background_mode_system">Standard</string>
+    <string name="widgets_background_mode_accent">Accentfärg</string>
+    <string name="widgets_background_mode_custom">Anpassad</string>
+    <string name="widgets_background_footer_system">Följer systemet, ljust eller mörkt.</string>
+    <string name="widgets_background_footer_accent">Använder appens accentfärg.</string>
+    <string name="widgets_background_footer_custom">Välj valfri färg för bakgrunden.</string>
+    <string name="widgets_background_picker">Färg</string>
+    <string name="widgets_background_hint">Tryck för att använda den här bakgrunden.</string>
 </resources>

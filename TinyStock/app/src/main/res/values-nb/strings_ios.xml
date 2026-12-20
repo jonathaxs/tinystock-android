@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">Tillatt</string>
     <string name="welcome_ready_denied">Avslått</string>
     <string name="a11y_welcome_progress">Trinn %1$d av %2$d</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widgeter</string>
+    <string name="widgets_stock_name">Lager</string>
+    <string name="widgets_stock_description">Butikkens boks: produkter, lager og åpne bestillinger.</string>
+    <string name="widgets_orders_name">Bestillinger</string>
+    <string name="widgets_orders_description">Kommende frister for produksjon og sending.</string>
+    <string name="widgets_orders_empty">Ingen kommende frister</string>
+    <string name="widgets_orders_more">+%d til</string>
+    <string name="widgets_background_header">Bakgrunn</string>
+    <string name="widgets_background_mode_system">Standard</string>
+    <string name="widgets_background_mode_accent">Aksentfarge</string>
+    <string name="widgets_background_mode_custom">Tilpasset</string>
+    <string name="widgets_background_footer_system">Følger systemet, lyst eller mørkt.</string>
+    <string name="widgets_background_footer_accent">Bruker appens aksentfarge.</string>
+    <string name="widgets_background_footer_custom">Velg hvilken farge du vil til bakgrunnen.</string>
+    <string name="widgets_background_picker">Farge</string>
+    <string name="widgets_background_hint">Trykk for å bruke denne bakgrunnen.</string>
 </resources>

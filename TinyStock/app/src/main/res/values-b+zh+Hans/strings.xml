@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">备份</string>
     <string name="settings_privacy_icloud_message">TinyStock 没有自有云服务。只有在你导出备份文件并自行选择保存位置时，备份才会离开设备。根据设备设置，Android 也可能会将应用数据包含在你的 Google 账号备份中。</string>
     <string name="settings_privacy_notifications_message">订单提醒由 Android 在本地安排。通知权限和推送方式在 Android 设置中管理。</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">要添加微件，请按住主屏幕，点按“微件”，然后查找 TinyStock。</string>
 </resources>

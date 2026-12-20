@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">Zezwolono</string>
     <string name="welcome_ready_denied">Odmówiono</string>
     <string name="a11y_welcome_progress">Krok %1$d z %2$d</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widżety</string>
+    <string name="widgets_stock_name">Stan magazynowy</string>
+    <string name="widgets_stock_description">Pudełko Twojego sklepu: produkty, stan magazynowy i otwarte zamówienia.</string>
+    <string name="widgets_orders_name">Zamówienia</string>
+    <string name="widgets_orders_description">Najbliższe terminy produkcji i wysyłki.</string>
+    <string name="widgets_orders_empty">Brak nadchodzących terminów</string>
+    <string name="widgets_orders_more">+%d więcej</string>
+    <string name="widgets_background_header">Tło</string>
+    <string name="widgets_background_mode_system">Domyślne</string>
+    <string name="widgets_background_mode_accent">Kolor akcentu</string>
+    <string name="widgets_background_mode_custom">Własne</string>
+    <string name="widgets_background_footer_system">Dopasowuje się do systemu, jasne lub ciemne.</string>
+    <string name="widgets_background_footer_accent">Używa koloru akcentu aplikacji.</string>
+    <string name="widgets_background_footer_custom">Wybierz dowolny kolor tła.</string>
+    <string name="widgets_background_picker">Kolor</string>
+    <string name="widgets_background_hint">Stuknij, aby użyć tego tła.</string>
 </resources>

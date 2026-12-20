@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">Tilladt</string>
     <string name="welcome_ready_denied">Afvist</string>
     <string name="a11y_welcome_progress">Trin %1$d af %2$d</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_stock_name">Lager</string>
+    <string name="widgets_stock_description">Din butiks kasse: produkter, lager og åbne ordrer.</string>
+    <string name="widgets_orders_name">Ordrer</string>
+    <string name="widgets_orders_description">Kommende produktions- og afsendelsesfrister.</string>
+    <string name="widgets_orders_empty">Ingen kommende frister</string>
+    <string name="widgets_orders_more">+%d flere</string>
+    <string name="widgets_background_header">Baggrund</string>
+    <string name="widgets_background_mode_system">Standard</string>
+    <string name="widgets_background_mode_accent">Accentfarve</string>
+    <string name="widgets_background_mode_custom">Tilpasset</string>
+    <string name="widgets_background_footer_system">Følger systemet, lys eller mørk.</string>
+    <string name="widgets_background_footer_accent">Bruger appens accentfarve.</string>
+    <string name="widgets_background_footer_custom">Vælg en valgfri farve til baggrunden.</string>
+    <string name="widgets_background_picker">Farve</string>
+    <string name="widgets_background_hint">Tryk for at bruge denne baggrund.</string>
 </resources>

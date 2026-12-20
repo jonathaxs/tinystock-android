@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">已允许</string>
     <string name="welcome_ready_denied">已拒绝</string>
     <string name="a11y_welcome_progress">第 %1$d 步，共 %2$d 步</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">小组件</string>
+    <string name="widgets_stock_name">库存</string>
+    <string name="widgets_stock_description">你的店铺概览：商品、库存和进行中订单。</string>
+    <string name="widgets_orders_name">订单</string>
+    <string name="widgets_orders_description">接下来的制作和发货截止日期。</string>
+    <string name="widgets_orders_empty">近期暂无截止日期</string>
+    <string name="widgets_orders_more">还有 %d 笔</string>
+    <string name="widgets_background_header">背景</string>
+    <string name="widgets_background_mode_system">默认</string>
+    <string name="widgets_background_mode_accent">强调色</string>
+    <string name="widgets_background_mode_custom">自定义</string>
+    <string name="widgets_background_footer_system">跟随系统，自动切换浅色或深色。</string>
+    <string name="widgets_background_footer_accent">使用应用的强调色。</string>
+    <string name="widgets_background_footer_custom">选择任意颜色作为背景。</string>
+    <string name="widgets_background_picker">颜色</string>
+    <string name="widgets_background_hint">轻点以使用此背景。</string>
 </resources>

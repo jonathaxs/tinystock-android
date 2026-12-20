@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -68,6 +69,7 @@ import com.jonathaxs.tinystock.ui.settings.ColorSettingsScreen
 import com.jonathaxs.tinystock.ui.settings.AboutScreen
 import com.jonathaxs.tinystock.ui.settings.BackupSettingsScreen
 import com.jonathaxs.tinystock.ui.settings.CalendarExportSettingsScreen
+import com.jonathaxs.tinystock.ui.settings.WidgetSettingsScreen
 import com.jonathaxs.tinystock.ui.settings.NotificationSettingsScreen
 import com.jonathaxs.tinystock.ui.settings.PrivacyScreen
 import com.jonathaxs.tinystock.ui.settings.SettingsPage
@@ -152,6 +154,11 @@ private fun MainScreen(viewModel: MainViewModel) {
     val stores by viewModel.activeStores.collectAsStateWithLifecycle()
     val accent by viewModel.accentColor.collectAsStateWithLifecycle()
     val storeName = selectedStore?.name ?: stringResource(R.string.store_default_name)
+
+    // Toque no widget Estoque: volta para a Inicio, como o widget do iOS que limpa a navegacao.
+    LaunchedEffect(viewModel.homeRequest) {
+        if (viewModel.homeRequest > 0) navController.popBackStack(ROUTE_HOME, inclusive = false)
+    }
 
     NavHost(navController, startDestination = ROUTE_HOME) {
         composable(ROUTE_HOME) {
@@ -280,6 +287,7 @@ private fun MainScreen(viewModel: MainViewModel) {
                     )
                     SettingsPage.About -> AboutScreen(onReopenWelcome = viewModel::reopenWelcome, onBack = back)
                     SettingsPage.Privacy -> PrivacyScreen(back)
+                    SettingsPage.Widgets -> WidgetSettingsScreen(accent, back)
                     SettingsPage.Notifications -> NotificationSettingsScreen(onBack = back)
                 }
             }

@@ -1,5 +1,7 @@
 package com.jonathaxs.tinystock.ui.home
 
+import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.BlurMaskFilter
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
@@ -9,6 +11,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
@@ -16,6 +19,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asAndroidPath
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -28,10 +33,14 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.createBitmap
 import java.text.NumberFormat
+import kotlin.math.roundToInt
 
 /** Cores de uma barra: lado esquerdo (sombra), lado direito e topo (mais claro). */
 @Immutable
@@ -96,15 +105,47 @@ fun StockBox(
     bars: List<StockBoxBar>,
     growth: Float,
     modifier: Modifier = Modifier,
+    labelColor: Color = Color.Unspecified,
 ) {
     val measurer = rememberTextMeasurer()
-    val labelColor = MaterialTheme.colorScheme.onBackground
+    // Numeros das barras na cor do texto; a previa dos widgets passa a cor do fundo escolhido.
+    val labelColor = if (labelColor.isSpecified) labelColor else MaterialTheme.colorScheme.onBackground
     val density = LocalDensity.current
     // Texto com tamanho fixo, como no iOS: a ilustracao nao cresce com a fonte do sistema.
     val styles = remember(density) { BoxTextStyles(density) }
     Canvas(modifier.size(BOX_WIDTH.dp, BOX_HEIGHT.dp)) {
         drawBox(leftValue, leftLabel, rightValue, rightLabel, bars, growth, measurer, styles, labelColor)
     }
+}
+
+/**
+ * A mesma caixa desenhada num Bitmap, para os widgets: o Glance nao tem Canvas, so imagem. Usa o mesmo
+ * [drawBox] da tela, entao widget e Inicio nao se desencontram. A densidade fica em no maximo 2x para o
+ * bitmap caber no limite de memoria dos widgets.
+ */
+fun stockBoxBitmap(
+    context: Context,
+    leftValue: Int,
+    leftLabel: String,
+    rightValue: Int,
+    rightLabel: String,
+    bars: List<StockBoxBar>,
+    labelColor: Color,
+): Bitmap {
+    val density = Density(context.resources.displayMetrics.density.coerceAtMost(2f), fontScale = 1f)
+    val width = (BOX_WIDTH * density.density).roundToInt()
+    val height = (BOX_HEIGHT * density.density).roundToInt()
+    val bitmap = createBitmap(width, height)
+    val measurer = TextMeasurer(createFontFamilyResolver(context), density, LayoutDirection.Ltr)
+    CanvasDrawScope().draw(
+        density,
+        LayoutDirection.Ltr,
+        androidx.compose.ui.graphics.Canvas(android.graphics.Canvas(bitmap)),
+        Size(width.toFloat(), height.toFloat()),
+    ) {
+        drawBox(leftValue, leftLabel, rightValue, rightLabel, bars, 1f, measurer, BoxTextStyles(density), labelColor)
+    }
+    return bitmap
 }
 
 private class BoxTextStyles(density: Density) {

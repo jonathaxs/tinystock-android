@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">Backups</string>
     <string name="settings_privacy_icloud_message">TinyStock has no cloud of its own. A backup only leaves the device when you export the file and choose where to keep it. Android may also include the app data in your Google account backup, according to the device settings.</string>
     <string name="settings_privacy_notifications_message">Order reminders are scheduled locally by Android. Notification permission and delivery are controlled in the Android settings.</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">To add a widget, touch and hold the home screen, tap Widgets and look for TinyStock.</string>
 </resources>

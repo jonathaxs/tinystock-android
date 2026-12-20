@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">許可済み</string>
     <string name="welcome_ready_denied">拒否</string>
     <string name="a11y_welcome_progress">ステップ %1$d / %2$d</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">ウィジェット</string>
+    <string name="widgets_stock_name">在庫</string>
+    <string name="widgets_stock_description">ショップのボックス：商品、在庫、未完了の注文。</string>
+    <string name="widgets_orders_name">注文</string>
+    <string name="widgets_orders_description">今後の制作・発送期限。</string>
+    <string name="widgets_orders_empty">今後の期限はありません</string>
+    <string name="widgets_orders_more">ほか%d件</string>
+    <string name="widgets_background_header">背景</string>
+    <string name="widgets_background_mode_system">デフォルト</string>
+    <string name="widgets_background_mode_accent">アクセントカラー</string>
+    <string name="widgets_background_mode_custom">カスタム</string>
+    <string name="widgets_background_footer_system">システムのライトまたはダークに合わせます。</string>
+    <string name="widgets_background_footer_accent">アプリのアクセントカラーを使います。</string>
+    <string name="widgets_background_footer_custom">背景に好きな色を選べます。</string>
+    <string name="widgets_background_picker">色</string>
+    <string name="widgets_background_hint">タップしてこの背景にします。</string>
 </resources>

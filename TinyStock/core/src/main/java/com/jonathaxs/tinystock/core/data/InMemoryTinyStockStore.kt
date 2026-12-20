@@ -114,6 +114,8 @@ class InMemoryTinyStockStore : TinyStockStore {
 
     override fun observeReminderChanges(): Flow<Unit> = version.map { }
 
+    override fun observeWidgetChanges(): Flow<Unit> = version.map { }
+
     private class Snapshot(
         val stores: LinkedHashMap<UUID, StoreProfile>,
         val products: LinkedHashMap<UUID, Product>,

@@ -61,6 +61,7 @@ enum class SettingsPage(val titleRes: Int) {
     Calendar(R.string.settings_calendar_title),
     Backup(R.string.settings_backup_title),
     Colors(R.string.settings_appearance_title),
+    Widgets(R.string.widgets_title),
     About(R.string.settings_about_title),
     Privacy(R.string.settings_privacy_title);
 
@@ -71,6 +72,7 @@ enum class SettingsPage(val titleRes: Int) {
             Calendar -> Icons.Filled.DateRange
             Backup -> AppIcons.Drive
             Colors -> AppIcons.HalfCircle
+            Widgets -> AppIcons.Widgets
             About -> Icons.Filled.Info
             Privacy -> Icons.Filled.Lock
         }
@@ -81,6 +83,7 @@ enum class SettingsPage(val titleRes: Int) {
         Notifications, Calendar -> AppAccentColor.Red.color(dark)
         Backup, About -> systemGray(dark)
         Colors -> AppAccentColor.Pink.color(dark)
+        Widgets -> Color(if (dark) 0xFF5E5CE6 else 0xFF5856D6)
         Privacy -> AppAccentColor.Blue.color(dark)
     }
 }
@@ -117,9 +120,12 @@ fun SettingsScreen(selectedStore: StoreProfile?, onOpen: (SettingsPage) -> Unit,
                 }
             }
             item("appearance") {
-                // Secao Visual: pagina Aparencia (modo claro/escuro e cor de destaque), como no iOS.
+                // Secao Visual: Aparencia (modo claro/escuro e cor de destaque) e Widgets, como no iOS.
                 Section(stringResource(R.string.settings_section_visual), accent) {
-                    listOf { PageRow(SettingsPage.Colors, onOpen) }
+                    listOf<@Composable () -> Unit>(
+                        { PageRow(SettingsPage.Colors, onOpen) },
+                        { PageRow(SettingsPage.Widgets, onOpen) },
+                    )
                 }
             }
             item("about") {

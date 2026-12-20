@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">İzin verildi</string>
     <string name="welcome_ready_denied">Reddedildi</string>
     <string name="a11y_welcome_progress">%2$d adımdan %1$d. adım</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Araç Takımları</string>
+    <string name="widgets_stock_name">Stok</string>
+    <string name="widgets_stock_description">Mağazanızın kutusu: ürünler, stok ve açık siparişler.</string>
+    <string name="widgets_orders_name">Siparişler</string>
+    <string name="widgets_orders_description">Yaklaşan üretim ve gönderim tarihleri.</string>
+    <string name="widgets_orders_empty">Yaklaşan son tarih yok</string>
+    <string name="widgets_orders_more">+%d daha</string>
+    <string name="widgets_background_header">Arka plan</string>
+    <string name="widgets_background_mode_system">Varsayılan</string>
+    <string name="widgets_background_mode_accent">Vurgu rengi</string>
+    <string name="widgets_background_mode_custom">Özel</string>
+    <string name="widgets_background_footer_system">Sistemi takip eder, açık veya koyu.</string>
+    <string name="widgets_background_footer_accent">Uygulamanın vurgu rengini kullanır.</string>
+    <string name="widgets_background_footer_custom">Arka plan için istediğiniz rengi seçin.</string>
+    <string name="widgets_background_picker">Renk</string>
+    <string name="widgets_background_hint">Bu arka planı kullanmak için dokunun.</string>
 </resources>

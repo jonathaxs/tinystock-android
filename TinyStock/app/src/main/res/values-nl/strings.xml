@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">Back-ups</string>
     <string name="settings_privacy_icloud_message">TinyStock heeft geen eigen cloud. Een back-up verlaat het apparaat alleen wanneer je het bestand exporteert en kiest waar je het opslaat. Android kan de appgegevens ook opnemen in de back-up van je Google-account, afhankelijk van de apparaatinstellingen.</string>
     <string name="settings_privacy_notifications_message">Herinneringen voor bestellingen worden lokaal door Android gepland. De toestemming en bezorging van meldingen worden beheerd in de Android-instellingen.</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">Om een widget toe te voegen: houd het startscherm ingedrukt, tik op Widgets en zoek naar TinyStock.</string>
 </resources>

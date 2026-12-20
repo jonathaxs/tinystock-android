@@ -15,6 +15,7 @@ import com.jonathaxs.tinystock.core.model.StoreProfile
 import com.jonathaxs.tinystock.core.service.StoreProfileService
 import com.jonathaxs.tinystock.core.service.StoreSession
 import com.jonathaxs.tinystock.ui.calendar.CalendarOrderFilter
+import com.jonathaxs.tinystock.widget.WidgetLink
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -105,7 +106,28 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 openReminder(route)
             }
         }
+        // Toque num widget: Calendario abre por cima; Inicio fecha o que estiver aberto.
+        viewModelScope.launch {
+            launchState.filter { it == LaunchState.Main }.first()
+            container.widgetLink.filterNotNull().collect { link ->
+                container.widgetLink.value = null
+                when (link) {
+                    WidgetLink.Calendar -> {
+                        editingOrderID = null
+                        openCalendar(CalendarOrderFilter.All)
+                    }
+                    WidgetLink.Home -> {
+                        dismissSheet()
+                        homeRequest += 1
+                    }
+                }
+            }
+        }
     }
+
+    /** Cada toque no widget Estoque soma 1: a tela volta para a Inicio. */
+    var homeRequest by mutableStateOf(0)
+        private set
 
     /** Aviso de lembrete que nao abriu o pedido (texto), ou null. */
     var reminderError by mutableStateOf<Int?>(null)

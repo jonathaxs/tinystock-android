@@ -38,4 +38,7 @@
     <string name="settings_privacy_icloud_title">Yedeklemeler</string>
     <string name="settings_privacy_icloud_message">TinyStock\'un kendi bulutu yoktur. Bir yedek yalnızca dosyayı dışa aktarıp nerede saklayacağınızı seçtiğinizde cihazdan çıkar. Android ayrıca cihaz ayarlarına göre uygulama verilerini Google hesabı yedeğinize dahil edebilir.</string>
     <string name="settings_privacy_notifications_message">Sipariş hatırlatıcıları Android tarafından yerel olarak planlanır. Bildirim izni ve teslimatı Android ayarlarından kontrol edilir.</string>
+
+    <!-- Widgets: como adicionar no Android. -->
+    <string name="widgets_howTo">Widget eklemek için ana ekrana dokunup basılı tutun, Widget\'lar seçeneğine dokunun ve TinyStock\'u arayın.</string>
 </resources>

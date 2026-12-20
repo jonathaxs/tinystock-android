@@ -527,4 +527,22 @@
     <string name="welcome_ready_allowed">Permis</string>
     <string name="welcome_ready_denied">Refuzat</string>
     <string name="a11y_welcome_progress">Pasul %1$d din %2$d</string>
+
+    <!-- Widgets -->
+    <string name="widgets_title">Widgeturi</string>
+    <string name="widgets_stock_name">Stoc</string>
+    <string name="widgets_stock_description">Cutia magazinului tău: produse, stoc și comenzi deschise.</string>
+    <string name="widgets_orders_name">Comenzi</string>
+    <string name="widgets_orders_description">Următoarele termene de producție și expediere.</string>
+    <string name="widgets_orders_empty">Fără termene viitoare</string>
+    <string name="widgets_orders_more">+ încă %d</string>
+    <string name="widgets_background_header">Fundal</string>
+    <string name="widgets_background_mode_system">Implicit</string>
+    <string name="widgets_background_mode_accent">Culoare de accent</string>
+    <string name="widgets_background_mode_custom">Personalizat</string>
+    <string name="widgets_background_footer_system">Urmează sistemul, luminos sau întunecat.</string>
+    <string name="widgets_background_footer_accent">Folosește culoarea de accent a aplicației.</string>
+    <string name="widgets_background_footer_custom">Alege orice culoare pentru fundal.</string>
+    <string name="widgets_background_picker">Culoare</string>
+    <string name="widgets_background_hint">Atinge pentru a folosi acest fundal.</string>
 </resources>

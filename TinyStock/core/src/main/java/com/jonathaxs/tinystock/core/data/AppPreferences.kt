@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.jonathaxs.tinystock.core.model.AppAccentColor
@@ -12,6 +13,8 @@ import com.jonathaxs.tinystock.core.model.AppearanceMode
 import com.jonathaxs.tinystock.core.model.OrderReminderError
 import com.jonathaxs.tinystock.core.model.OrderReminderSettings
 import com.jonathaxs.tinystock.core.util.DomainException
+import com.jonathaxs.tinystock.core.widget.WidgetBackground
+import com.jonathaxs.tinystock.core.widget.WidgetBackgroundMode
 import com.jonathaxs.tinystock.core.service.SelectedStoreStorage
 import com.jonathaxs.tinystock.core.service.StoreSession
 import kotlinx.coroutines.flow.Flow
@@ -53,6 +56,9 @@ class AppPreferences(
             prefs[SELECTED_STORE_PREF_KEY] = id.toString()
         }
     }
+
+    /** Loja selecionada gravada (texto cru); os widgets redesenham quando muda. */
+    val selectedStoreRaw: Flow<String?> = dataStore.data.map { prefs -> prefs[SELECTED_STORE_PREF_KEY] }
 
     val accentColor: Flow<AppAccentColor> = dataStore.data.map { prefs ->
         AppAccentColor.fromRawValue(prefs[ACCENT_COLOR_PREF_KEY])
@@ -128,6 +134,24 @@ class AppPreferences(
         dataStore.edit { prefs -> prefs[ORDER_REMINDERS_PREF_KEY] = encodeReminderSettings(settings) }
     }
 
+    /** Fundo dos widgets: sistema (padrao), cor de destaque ou cor personalizada. */
+    val widgetBackgroundMode: Flow<WidgetBackgroundMode> = dataStore.data.map { prefs ->
+        WidgetBackgroundMode.fromRawValue(prefs[WIDGET_BACKGROUND_MODE_PREF_KEY])
+    }
+
+    suspend fun setWidgetBackgroundMode(mode: WidgetBackgroundMode) {
+        dataStore.edit { prefs -> prefs[WIDGET_BACKGROUND_MODE_PREF_KEY] = mode.rawValue }
+    }
+
+    /** Cor do modo personalizado em ARGB; azul ate a pessoa escolher outra. */
+    val widgetCustomColor: Flow<Long> = dataStore.data.map { prefs ->
+        prefs[WIDGET_BACKGROUND_COLOR_PREF_KEY] ?: WidgetBackground.DEFAULT_CUSTOM_ARGB
+    }
+
+    suspend fun setWidgetCustomColor(argb: Long) {
+        dataStore.edit { prefs -> prefs[WIDGET_BACKGROUND_COLOR_PREF_KEY] = argb }
+    }
+
     /** O Android so mostra o pedido de permissao poucas vezes; guardar se ja pediu separa "nao pedida". */
     suspend fun notificationPermissionRequested(): Boolean =
         dataStore.data.first()[NOTIFICATION_PERMISSION_PREF_KEY] ?: false
@@ -147,6 +171,8 @@ class AppPreferences(
         const val CALENDAR_EXPORT_KEY = "calendar.export.enabled"
         const val ORDER_REMINDERS_KEY = OrderReminderSettings.STORAGE_KEY
         const val NOTIFICATION_PERMISSION_KEY = "notifications.permissionRequested"
+        const val WIDGET_BACKGROUND_MODE_KEY = WidgetBackgroundMode.STORAGE_KEY
+        const val WIDGET_BACKGROUND_COLOR_KEY = WidgetBackground.COLOR_STORAGE_KEY
 
         private val SELECTED_STORE_PREF_KEY = stringPreferencesKey(SELECTED_STORE_KEY)
         private val ACCENT_COLOR_PREF_KEY = stringPreferencesKey(ACCENT_COLOR_KEY)
@@ -158,6 +184,8 @@ class AppPreferences(
         private val CALENDAR_EXPORT_PREF_KEY = booleanPreferencesKey(CALENDAR_EXPORT_KEY)
         private val ORDER_REMINDERS_PREF_KEY = stringPreferencesKey(ORDER_REMINDERS_KEY)
         private val NOTIFICATION_PERMISSION_PREF_KEY = booleanPreferencesKey(NOTIFICATION_PERMISSION_KEY)
+        private val WIDGET_BACKGROUND_MODE_PREF_KEY = stringPreferencesKey(WIDGET_BACKGROUND_MODE_KEY)
+        private val WIDGET_BACKGROUND_COLOR_PREF_KEY = longPreferencesKey(WIDGET_BACKGROUND_COLOR_KEY)
 
         internal fun encodeReminderSettings(settings: OrderReminderSettings): String = JsonObject(
             mapOf(

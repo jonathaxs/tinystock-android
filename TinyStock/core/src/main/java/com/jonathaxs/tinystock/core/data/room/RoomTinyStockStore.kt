@@ -156,4 +156,9 @@ class RoomTinyStockStore(
         db.invalidationTracker
             .createFlow("stores", "sales_orders", "sales_order_items")
             .map { }
+
+    override fun observeWidgetChanges(): Flow<Unit> =
+        db.invalidationTracker
+            .createFlow("stores", "products", "variants", "sales_orders", "sales_order_items")
+            .map { }
 }
