@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Converte os textos do app iOS (Localizable.strings, en e pt-BR) para recursos do Android.
+Converte os textos do app iOS (Localizable.strings, todos os idiomas) para recursos do Android.
 
-Gera `values/strings_ios.xml` e `values-pt-rBR/strings_ios.xml` no modulo :app. Nao editar esses
+Gera `values*/strings_ios.xml` no modulo :app, um por idioma (`values` e o ingles, a base). Nao editar esses
 arquivos a mao: rodar o script de novo quando os textos do iOS mudarem.
 
 - Chave: o "." do iOS vira "_" (`home.box.info.units` > `home_box_info_units`).
@@ -24,7 +24,27 @@ ROOT = Path(__file__).resolve().parent.parent
 IOS = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "git-ios"
 SOURCE = IOS / "TinyStock/TinyStockCore/Sources/TinyStockCore/Resources/Localizations"
 RES = ROOT / "TinyStock/app/src/main/res"
-LOCALES = {"en": "values", "pt-BR": "values-pt-rBR"}
+# Idioma do iOS > pasta do Android. O ingles vem primeiro: e a base que os outros precisam seguir.
+LOCALES = {
+    "en": "values",
+    "pt-BR": "values-pt-rBR",
+    "da": "values-da",
+    "de": "values-de",
+    "en-GB": "values-en-rGB",
+    "es": "values-es",
+    "fr": "values-fr",
+    "it": "values-it",
+    "ja": "values-ja",
+    "ko": "values-ko",
+    "nb": "values-nb",
+    "nl": "values-nl",
+    "pl": "values-pl",
+    "pt-PT": "values-pt-rPT",
+    "ro": "values-ro",
+    "sv": "values-sv",
+    "tr": "values-tr",
+    "zh-Hans": "values-b+zh+Hans",
+}
 
 ENTRY = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;\s*$')
 MARK = re.compile(r"^\s*/\*\s*MARK:\s*-\s*(.*?)\s*\*/\s*$")
@@ -92,9 +112,9 @@ def main():
     parsed = {locale: parse(SOURCE / f"{locale}.lproj/Localizable.strings") for locale in LOCALES}
     entries = {locale: {i[1]: i[2] for i in items if i[0] == "entry"} for locale, items in parsed.items()}
 
-    keys = {locale: set(values) for locale, values in entries.items()}
-    if keys["en"] != keys["pt-BR"]:
-        sys.exit(f"Chaves diferentes entre en e pt-BR: {sorted(keys['en'] ^ keys['pt-BR'])}")
+    for locale, values in entries.items():
+        if set(values) != set(entries["en"]):
+            sys.exit(f"Chaves diferentes entre en e {locale}: {sorted(set(values) ^ set(entries['en']))}")
 
     names = {}
     for key in entries["en"]:
@@ -107,13 +127,14 @@ def main():
 
     converted = {locale: {} for locale in LOCALES}
     for key in entries["en"]:
-        signatures = set()
+        kinds = set()
         for locale in LOCALES:
             text, signature, stray = convert_format(entries[locale][key])
             converted[locale][key] = (text, stray)
-            signatures.add(tuple(signature))
-        if len(signatures) > 1:
-            sys.exit(f"Argumentos diferentes entre en e pt-BR em {key}")
+            # So os tipos contam: a traducao pode trocar a ordem dos argumentos com %1$s, %2$s.
+            kinds.add(tuple(sorted(kind for _, kind in signature)))
+        if len(kinds) > 1:
+            sys.exit(f"Argumentos com tipos diferentes entre os idiomas em {key}")
 
     for locale, folder in LOCALES.items():
         skip = manual_keys(folder)

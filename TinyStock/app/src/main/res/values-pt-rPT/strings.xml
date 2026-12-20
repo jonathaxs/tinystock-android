@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos so do Android. Os textos vindos do iOS ficam em strings_ios.xml (gerado); uma chave definida
+     aqui substitui a de la, para adaptar o texto ao Android. -->
+<resources>
+    <!-- Lembretes: permissao e canal sem som do Android. -->
+    <string name="notifications_permission">Permissão do Android</string>
+    <string name="notifications_authorization_denied">Bloqueada no Android</string>
+    <string name="notifications_error_permission">O Android não conseguiu concluir o pedido de permissão. Tente novamente.</string>
+    <string name="notifications_channel_silent">Lembretes de encomendas sem som</string>
+
+    <!-- Backup v1 (anterior as lojas): so o iOS restaura. -->
+    <string name="backup_error_legacy">Esta cópia de segurança é de uma versão antiga do TinyStock. Abra-a no iPhone, exporte-a novamente e importe o novo ficheiro.</string>
+
+    <!-- Acessibilidade dos botoes redondos - / + -->
+    <string name="a11y_decrease">Diminuir</string>
+    <string name="a11y_increase">Aumentar</string>
+    <string name="a11y_delete">Apagar</string>
+
+    <!-- Exportar prazos do pedido: no Android vai para o app de agenda do aparelho. -->
+    <string name="calendar_export_section">Calendário do telemóvel</string>
+    <string name="calendar_export_unavailable">Não foi encontrada nenhuma app de calendário para adicionar este evento.</string>
+
+    <!-- Reordenar lojas pelo menu da linha. -->
+    <string name="stores_move_up">Mover para cima</string>
+    <string name="stores_move_down">Mover para baixo</string>
+
+    <!-- Exclusao de loja: eventos ficam na agenda do aparelho, nao no Calendario do iPhone. -->
+    <string name="stores_delete_confirm_message">\"%1$s\" e todos os respetivos dados serão apagados permanentemente:\n\nProdutos: %2$s\nVariações: %3$s\nMovimentos de stock: %4$s\nEncomendas: %5$s\n\nOs eventos já guardados no calendário do telemóvel não serão alterados. Esta ação não pode ser anulada.</string>
+
+    <!-- Exportar o backup: falha ao gravar o arquivo escolhido. -->
+    <string name="settings_backup_error_export">Não foi possível guardar o ficheiro da cópia de segurança. Tente novamente.</string>
+
+    <!-- Agenda: no Android o evento abre no app de agenda do aparelho. -->
+    <string name="settings_calendar_title">Calendário do telemóvel</string>
+    <string name="settings_calendar_privacy_message">Cada evento abre na sua app de calendário para revisão antes de ser guardado. O TinyStock não lê os seus calendários.</string>
+
+    <!-- Privacidade sem iCloud: backup em arquivo e o backup do Android. -->
+    <string name="settings_privacy_icloud_title">Cópias de segurança</string>
+    <string name="settings_privacy_icloud_message">O TinyStock não tem nuvem própria. Uma cópia de segurança só sai do dispositivo quando exporta o ficheiro e escolhe onde o guardar. O Android também pode incluir os dados da app na cópia de segurança da sua Conta Google, de acordo com as definições do dispositivo.</string>
+    <string name="settings_privacy_notifications_message">Os lembretes de encomendas são agendados localmente pelo Android. A permissão e a entrega das notificações são controladas nas definições do Android.</string>
+</resources>
