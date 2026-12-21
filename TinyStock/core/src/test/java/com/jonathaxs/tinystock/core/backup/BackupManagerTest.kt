@@ -214,6 +214,25 @@ class BackupManagerTest {
     }
 
     @Test
+    fun ordemDoProdutoAcompanhaExportacaoERestauracao() = withStore { store ->
+        val shop = StoreProfile(name = "Loja")
+        val first = Product(storeID = shop.id, name = "Caneca", sortOrder = 1)
+        val second = Product(storeID = shop.id, name = "Bolsa", sortOrder = 0)
+        store.saveStore(shop)
+        store.saveProduct(first)
+        store.saveProduct(second)
+
+        val payload = BackupManager.decode(
+            BackupManager.export(shop.id, InMemoryImageFileStore(), store, exportedAt = reference),
+        )
+        val restored = InMemoryTinyStockStore()
+        BackupManager.apply(payload, InMemoryImageFileStore(), restored)
+
+        assertEquals(1, restored.product(first.id)?.sortOrder)
+        assertEquals(0, restored.product(second.id)?.sortOrder)
+    }
+
+    @Test
     fun fotoDaVariacaoAcompanhaExportacaoERestauracao() = withStore { store ->
         val images = InMemoryImageFileStore()
         val shop = StoreProfile(name = "Loja")
@@ -279,7 +298,7 @@ class BackupManagerTest {
         assertEquals("Loja ativa ção", store.store(activeStoreID)?.name)
         val product = checkNotNull(store.product(productID))
         assertEquals("Caneca", product.name)
-        // O iOS nao leva a ordem do catalogo no backup: o produto que ja existia mantem a dele.
+        // Arquivo sem a ordem do catalogo (backup antigo do iOS): o produto que ja existia mantem a dele.
         assertEquals(5, product.sortOrder)
         assertEquals(0, store.allProducts().first { it.id != productID }.sortOrder)
     }

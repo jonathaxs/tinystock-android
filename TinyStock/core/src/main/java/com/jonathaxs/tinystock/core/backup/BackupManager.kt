@@ -189,7 +189,7 @@ object BackupManager {
             store.saveStore(snapshot.toModel(storeImages[snapshot.id]))
         }
         for (snapshot in payload.products) {
-            val sortOrder = existingProducts[snapshot.id]?.sortOrder ?: 0
+            val sortOrder = snapshot.sortOrder ?: existingProducts[snapshot.id]?.sortOrder ?: 0
             store.saveProduct(snapshot.toModel(productImages[snapshot.id], sortOrder))
         }
         for (snapshot in payload.variants) {
@@ -251,6 +251,7 @@ private fun Product.snapshot(imageData: ByteArray?) = BackupPayload.ProductSnaps
     name = name,
     quantity = quantity,
     salePrice = salePrice,
+    sortOrder = sortOrder,
     storeID = storeID,
     updatedAt = updatedAt,
 )

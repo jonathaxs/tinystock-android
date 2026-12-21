@@ -66,6 +66,8 @@ data class BackupPayload(
         val name: String,
         val quantity: Int,
         val salePrice: BigDecimal,
+        /** Ordem manual na lista. Opcional: backups antigos nao trazem; o produto mantem a ordem que tinha. */
+        val sortOrder: Int? = null,
         /** Opcional por causa do formato v1; a v2 exige. */
         val storeID: UUID? = null,
         val updatedAt: Instant,
