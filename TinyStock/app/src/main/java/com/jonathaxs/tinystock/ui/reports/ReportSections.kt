@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.Send
@@ -316,19 +317,28 @@ private fun MetricCard(metric: Metric, modifier: Modifier = Modifier) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        val largeFont = isLargeFont()
         val title = @Composable {
             Text(metric.title, style = subheadline, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (isLargeFont()) {
+        if (largeFont) {
             CircleIcon(metric.icon, metric.tint)
             title()
         } else {
-            Row(verticalAlignment = Alignment.Top) {
+            // Com títulos de uma e de duas linhas lado a lado, os valores ficam na mesma altura.
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.Top) {
                 Box(Modifier.weight(1f).padding(end = 8.dp)) { title() }
                 CircleIcon(metric.icon, metric.tint)
             }
         }
-        Text(metric.value, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        // Valor longo diminui um pouco em vez de separar o "R$" do número em duas linhas.
+        Text(
+            metric.value,
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = if (largeFont) Int.MAX_VALUE else 1,
+            autoSize = if (largeFont) null else TextAutoSize.StepBased(minFontSize = 15.sp, maxFontSize = 22.sp),
+        )
     }
 }
 
