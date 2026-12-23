@@ -396,6 +396,12 @@
     <string name="settings_section_visual">Affichage</string>
     <string name="settings_language">Langue</string>
     <string name="settings_language_hint">Ouvre les réglages de l\'app sur cet appareil.</string>
+    <string name="settings_currency_title">Devise</string>
+    <string name="settings_currency_automatic">Automatique</string>
+    <string name="settings_currency_automatic_footer">Utilise la devise de la région de cet appareil.</string>
+    <string name="settings_currency_choose">Choisir une devise</string>
+    <string name="settings_currency_choose_footer">Changer de devise modifie seulement l\'affichage des prix. Les montants enregistrés ne sont pas convertis.</string>
+    <string name="settings_currency_hint">Touchez pour utiliser cette devise.</string>
     <string name="settings_backup_title">Sauvegardes</string>
     <string name="settings_appearance_title">Apparence</string>
     <string name="settings_appearance_mode_header">Mode</string>

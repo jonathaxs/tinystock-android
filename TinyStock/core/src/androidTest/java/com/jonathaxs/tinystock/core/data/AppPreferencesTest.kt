@@ -63,6 +63,17 @@ class AppPreferencesTest {
     }
 
     @Test
+    fun moedaComecaAutomaticaGravaEVoltaParaAutomatica() = runBlocking {
+        assertNull(prefs.currencyCode.first())
+
+        prefs.setCurrencyCode("EUR")
+        assertEquals("EUR", prefs.currencyCode.first())
+
+        prefs.setCurrencyCode(null)
+        assertNull(prefs.currencyCode.first())
+    }
+
+    @Test
     fun corDeDestaquePadraoCianoGravaRosaEDesconhecidoVoltaCiano() = runBlocking {
         assertEquals(AppAccentColor.Cyan, prefs.accentColor.first())
 

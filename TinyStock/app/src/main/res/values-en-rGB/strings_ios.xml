@@ -396,6 +396,12 @@
     <string name="settings_section_visual">Display</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_hint">Opens the app settings on this device.</string>
+    <string name="settings_currency_title">Currency</string>
+    <string name="settings_currency_automatic">Automatic</string>
+    <string name="settings_currency_automatic_footer">Uses the currency of this device\'s region.</string>
+    <string name="settings_currency_choose">Choose a currency</string>
+    <string name="settings_currency_choose_footer">Changing the currency only changes how prices are shown. Saved amounts are not converted.</string>
+    <string name="settings_currency_hint">Tap to use this currency.</string>
     <string name="settings_backup_title">Backups</string>
     <string name="settings_appearance_title">Appearance</string>
     <string name="settings_appearance_mode_header">Mode</string>

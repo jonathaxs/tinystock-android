@@ -396,6 +396,12 @@
     <string name="settings_section_visual">Wyświetlanie</string>
     <string name="settings_language">Język</string>
     <string name="settings_language_hint">Otwiera ustawienia aplikacji na tym urządzeniu.</string>
+    <string name="settings_currency_title">Waluta</string>
+    <string name="settings_currency_automatic">Automatyczna</string>
+    <string name="settings_currency_automatic_footer">Używa waluty regionu tego urządzenia.</string>
+    <string name="settings_currency_choose">Wybierz walutę</string>
+    <string name="settings_currency_choose_footer">Zmiana waluty zmienia tylko sposób wyświetlania cen. Zapisane kwoty nie są przeliczane.</string>
+    <string name="settings_currency_hint">Stuknij, aby użyć tej waluty.</string>
     <string name="settings_backup_title">Kopie zapasowe</string>
     <string name="settings_appearance_title">Wygląd</string>
     <string name="settings_appearance_mode_header">Tryb</string>

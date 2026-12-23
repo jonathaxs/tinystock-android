@@ -60,6 +60,7 @@ enum class SettingsPage(val titleRes: Int) {
     Notifications(R.string.notifications_title),
     Calendar(R.string.settings_calendar_title),
     Backup(R.string.settings_backup_title),
+    Currency(R.string.settings_currency_title),
     Colors(R.string.settings_appearance_title),
     Widgets(R.string.widgets_title),
     About(R.string.settings_about_title),
@@ -71,6 +72,7 @@ enum class SettingsPage(val titleRes: Int) {
             Notifications -> Icons.Filled.Notifications
             Calendar -> Icons.Filled.DateRange
             Backup -> AppIcons.Drive
+            Currency -> AppIcons.Money
             Colors -> AppIcons.HalfCircle
             Widgets -> AppIcons.Widgets
             About -> Icons.Filled.Info
@@ -82,6 +84,7 @@ enum class SettingsPage(val titleRes: Int) {
         Stores -> AppAccentColor.Orange.color(dark)
         Notifications, Calendar -> AppAccentColor.Red.color(dark)
         Backup, About -> systemGray(dark)
+        Currency -> AppAccentColor.Green.color(dark)
         Colors -> AppAccentColor.Pink.color(dark)
         Widgets -> Color(if (dark) 0xFF5E5CE6 else 0xFF5856D6)
         Privacy -> AppAccentColor.Blue.color(dark)
@@ -115,6 +118,7 @@ fun SettingsScreen(selectedStore: StoreProfile?, onOpen: (SettingsPage) -> Unit,
                         { PageRow(SettingsPage.Notifications, onOpen) },
                         { PageRow(SettingsPage.Calendar, onOpen) },
                         { PageRow(SettingsPage.Backup, onOpen) },
+                        { PageRow(SettingsPage.Currency, onOpen) },
                         { LanguageRow { openLanguageSettings(context) } },
                     )
                 }

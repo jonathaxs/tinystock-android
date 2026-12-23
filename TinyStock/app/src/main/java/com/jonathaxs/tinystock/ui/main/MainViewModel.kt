@@ -57,6 +57,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val appearanceMode: StateFlow<AppearanceMode> = preferences.appearanceMode
         .stateIn(viewModelScope, SharingStarted.Eagerly, AppearanceMode.Default)
 
+    /** Moeda escolhida nos Ajustes (null = automatica). */
+    val currencyCode: String? get() = container.currencyCode.value
+
     val launchState: StateFlow<LaunchState> = combine(bootstrapped, preferences.didCompleteWelcome) { ok, done ->
         when (ok) {
             null -> LaunchState.Loading
@@ -217,6 +220,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setAppearanceMode(mode: AppearanceMode) {
         viewModelScope.launch { preferences.setAppearanceMode(mode) }
+    }
+
+    fun setCurrency(code: String?) {
+        viewModelScope.launch { preferences.setCurrencyCode(code) }
     }
 
     fun setCalendarExportEnabled(value: Boolean) {

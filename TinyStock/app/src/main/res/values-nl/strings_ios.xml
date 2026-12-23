@@ -396,6 +396,12 @@
     <string name="settings_section_visual">Weergave</string>
     <string name="settings_language">Taal</string>
     <string name="settings_language_hint">Opent de app-instellingen op dit apparaat.</string>
+    <string name="settings_currency_title">Valuta</string>
+    <string name="settings_currency_automatic">Automatisch</string>
+    <string name="settings_currency_automatic_footer">Gebruikt de valuta van de regio van dit apparaat.</string>
+    <string name="settings_currency_choose">Kies een valuta</string>
+    <string name="settings_currency_choose_footer">Een andere valuta verandert alleen hoe prijzen worden getoond. Opgeslagen bedragen worden niet omgerekend.</string>
+    <string name="settings_currency_hint">Tik om deze valuta te gebruiken.</string>
     <string name="settings_backup_title">Back-ups</string>
     <string name="settings_appearance_title">Uiterlijk</string>
     <string name="settings_appearance_mode_header">Modus</string>

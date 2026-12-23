@@ -396,6 +396,12 @@
     <string name="settings_section_visual">Visning</string>
     <string name="settings_language">Sprog</string>
     <string name="settings_language_hint">Åbner appens indstillinger på denne enhed.</string>
+    <string name="settings_currency_title">Valuta</string>
+    <string name="settings_currency_automatic">Automatisk</string>
+    <string name="settings_currency_automatic_footer">Bruger valutaen for denne enheds område.</string>
+    <string name="settings_currency_choose">Vælg valuta</string>
+    <string name="settings_currency_choose_footer">Når du skifter valuta, ændres kun visningen af priser. Gemte beløb omregnes ikke.</string>
+    <string name="settings_currency_hint">Tryk for at bruge denne valuta.</string>
     <string name="settings_backup_title">Sikkerhedskopier</string>
     <string name="settings_appearance_title">Udseende</string>
     <string name="settings_appearance_mode_header">Tilstand</string>

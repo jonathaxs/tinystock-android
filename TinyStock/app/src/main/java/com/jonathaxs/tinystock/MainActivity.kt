@@ -31,8 +31,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Volta dos ajustes do sistema ou de outro app: permissao, data ou dados podem ter mudado.
-        (application as TinyStockApplication).container.reminders.requestRefresh()
+        // Volta dos ajustes do sistema ou de outro app: permissao, data, regiao ou dados podem ter mudado.
+        val container = (application as TinyStockApplication).container
+        container.refreshDeviceLocale()
+        container.reminders.requestRefresh()
     }
 
     private fun handleReminder(intent: Intent?) {

@@ -1,39 +1,49 @@
 package com.jonathaxs.tinystock.core.format
 
+import com.jonathaxs.tinystock.core.model.AppCurrency
 import java.math.BigDecimal
 import java.text.NumberFormat
 import java.util.Currency
 import java.util.Locale
 
 /**
- * Exibicao e leitura de valores em dinheiro no padrao brasileiro (real). Porte do `CurrencyFormatter`.
+ * Exibicao e leitura de valores em dinheiro na moeda do app (regiao do aparelho ou Ajustes).
+ * Porte do `CurrencyFormatter`.
  */
 object CurrencyFormatter {
 
-    /** Codigo ISO da moeda. O app trabalha so em real por enquanto. */
-    const val CURRENCY_CODE = "BRL"
-
     /**
      * Devolve o valor formatado para apresentacao, por exemplo "R$ 45,00".
-     * A locale entra como parametro para respeitar o aparelho e permitir teste deterministico.
+     * A locale entra como parametro para respeitar o aparelho e permitir teste deterministico; ela decide
+     * so a separacao de milhar e centavos. A moeda vem de [AppCurrency].
      */
-    fun string(value: BigDecimal, locale: Locale = Locale.getDefault()): String {
+    fun string(
+        value: BigDecimal,
+        locale: Locale = Locale.getDefault(),
+        code: String = AppCurrency.currentCode(),
+    ): String {
+        val digits = AppCurrency.fractionDigits(code)
         val formatter = NumberFormat.getCurrencyInstance(locale)
-        formatter.currency = Currency.getInstance(CURRENCY_CODE)
-        formatter.minimumFractionDigits = 2
-        formatter.maximumFractionDigits = 2
+        formatter.currency = Currency.getInstance(code)
+        formatter.minimumFractionDigits = digits
+        formatter.maximumFractionDigits = digits
         return formatter.format(value)
     }
 
     /**
      * Valor para preencher campo de formulario, por exemplo "45,90", sem simbolo nem milhar.
      * Zero volta como texto vazio para o campo mostrar o placeholder em vez de "0,00".
+     * Moeda sem centavos (iene, won) mostra o valor inteiro sem ",00"; centavos digitados aparecem.
      */
-    fun editableText(value: BigDecimal, locale: Locale = Locale.getDefault()): String {
+    fun editableText(
+        value: BigDecimal,
+        locale: Locale = Locale.getDefault(),
+        code: String = AppCurrency.currentCode(),
+    ): String {
         if (value.compareTo(BigDecimal.ZERO) == 0) return ""
         val formatter = NumberFormat.getNumberInstance(locale)
         formatter.isGroupingUsed = false
-        formatter.minimumFractionDigits = 2
+        formatter.minimumFractionDigits = AppCurrency.fractionDigits(code)
         formatter.maximumFractionDigits = 2
         return formatter.format(value)
     }

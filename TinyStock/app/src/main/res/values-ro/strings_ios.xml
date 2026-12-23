@@ -396,6 +396,12 @@
     <string name="settings_section_visual">Afișaj</string>
     <string name="settings_language">Limbă</string>
     <string name="settings_language_hint">Deschide setările aplicației pe acest dispozitiv.</string>
+    <string name="settings_currency_title">Monedă</string>
+    <string name="settings_currency_automatic">Automată</string>
+    <string name="settings_currency_automatic_footer">Folosește moneda regiunii acestui dispozitiv.</string>
+    <string name="settings_currency_choose">Alege moneda</string>
+    <string name="settings_currency_choose_footer">Schimbarea monedei modifică doar modul de afișare a prețurilor. Sumele salvate nu sunt convertite.</string>
+    <string name="settings_currency_hint">Atinge pentru a folosi această monedă.</string>
     <string name="settings_backup_title">Backupuri</string>
     <string name="settings_appearance_title">Aspect</string>
     <string name="settings_appearance_mode_header">Mod</string>

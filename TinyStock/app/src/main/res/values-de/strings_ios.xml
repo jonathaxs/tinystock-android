@@ -396,6 +396,12 @@
     <string name="settings_section_visual">Anzeige</string>
     <string name="settings_language">Sprache</string>
     <string name="settings_language_hint">Öffnet die App-Einstellungen auf diesem Gerät.</string>
+    <string name="settings_currency_title">Währung</string>
+    <string name="settings_currency_automatic">Automatisch</string>
+    <string name="settings_currency_automatic_footer">Verwendet die Währung der Region dieses Geräts.</string>
+    <string name="settings_currency_choose">Währung wählen</string>
+    <string name="settings_currency_choose_footer">Ein Wechsel der Währung ändert nur die Anzeige der Preise. Gespeicherte Beträge werden nicht umgerechnet.</string>
+    <string name="settings_currency_hint">Tippen, um diese Währung zu verwenden.</string>
     <string name="settings_backup_title">Backups</string>
     <string name="settings_appearance_title">Erscheinungsbild</string>
     <string name="settings_appearance_mode_header">Modus</string>

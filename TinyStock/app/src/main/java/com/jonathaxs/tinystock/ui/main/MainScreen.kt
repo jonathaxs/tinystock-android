@@ -66,6 +66,7 @@ import com.jonathaxs.tinystock.ui.sales.SaleFormScreen
 import com.jonathaxs.tinystock.ui.reports.ReportsScreen
 import com.jonathaxs.tinystock.ui.settings.ArchivedStoresScreen
 import com.jonathaxs.tinystock.ui.settings.ColorSettingsScreen
+import com.jonathaxs.tinystock.ui.settings.CurrencySettingsScreen
 import com.jonathaxs.tinystock.ui.settings.AboutScreen
 import com.jonathaxs.tinystock.ui.settings.BackupSettingsScreen
 import com.jonathaxs.tinystock.ui.settings.CalendarExportSettingsScreen
@@ -276,6 +277,7 @@ private fun MainScreen(viewModel: MainViewModel) {
                         val appearance by viewModel.appearanceMode.collectAsStateWithLifecycle()
                         ColorSettingsScreen(accent, viewModel::setAccentColor, appearance, viewModel::setAppearanceMode, back)
                     }
+                    SettingsPage.Currency -> CurrencySettingsScreen(viewModel.currencyCode, viewModel::setCurrency, back)
                     SettingsPage.Calendar -> {
                         val enabled by viewModel.calendarExportEnabled.collectAsStateWithLifecycle()
                         CalendarExportSettingsScreen(enabled, viewModel::setCalendarExportEnabled, back)

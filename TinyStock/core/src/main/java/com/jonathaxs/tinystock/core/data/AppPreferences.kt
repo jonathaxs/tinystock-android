@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.jonathaxs.tinystock.core.model.AppAccentColor
+import com.jonathaxs.tinystock.core.model.AppCurrency
 import com.jonathaxs.tinystock.core.model.AppearanceMode
 import com.jonathaxs.tinystock.core.model.OrderReminderError
 import com.jonathaxs.tinystock.core.model.OrderReminderSettings
@@ -34,8 +35,8 @@ private val Context.appPreferencesStore by preferencesDataStore(name = "app_pref
 /**
  * Preferencias do app gravadas em DataStore (equivale ao `UserDefaults` / `@AppStorage` do iOS).
  *
- * Usa os mesmos nomes de chave do iOS: `app.selectedStoreID`, `app.accentColor`, `app.appearanceMode` e
- * `app.didCompleteWelcome`, `products.catalogMode`, `products.catalogViewMode`, `calendar.export.enabled` e
+ * Usa os mesmos nomes de chave do iOS: `app.selectedStoreID`, `app.accentColor`, `app.appearanceMode`,
+ * `app.currencyCode`, `app.didCompleteWelcome`, `products.catalogMode`, `products.catalogViewMode`, `calendar.export.enabled` e
  * `notifications.orderReminders.v1`.
  */
 class AppPreferences(
@@ -77,6 +78,15 @@ class AppPreferences(
     suspend fun setAppearanceMode(mode: AppearanceMode) {
         dataStore.edit { prefs ->
             prefs[APPEARANCE_MODE_PREF_KEY] = mode.rawValue
+        }
+    }
+
+    /** Moeda escolhida nos Ajustes. Null = automatica (regiao do aparelho). */
+    val currencyCode: Flow<String?> = dataStore.data.map { prefs -> prefs[CURRENCY_CODE_PREF_KEY] }
+
+    suspend fun setCurrencyCode(code: String?) {
+        dataStore.edit { prefs ->
+            if (code == null) prefs.remove(CURRENCY_CODE_PREF_KEY) else prefs[CURRENCY_CODE_PREF_KEY] = code
         }
     }
 
@@ -164,6 +174,7 @@ class AppPreferences(
         const val SELECTED_STORE_KEY = StoreSession.SELECTED_STORE_KEY
         const val ACCENT_COLOR_KEY = AppAccentColor.STORAGE_KEY
         const val APPEARANCE_MODE_KEY = AppearanceMode.STORAGE_KEY
+        const val CURRENCY_CODE_KEY = AppCurrency.STORAGE_KEY
         const val DID_COMPLETE_WELCOME_KEY = "app.didCompleteWelcome"
         const val CATALOG_MODE_KEY = "products.catalogMode"
         const val CATALOG_VIEW_MODE_KEY = "products.catalogViewMode"
@@ -177,6 +188,7 @@ class AppPreferences(
         private val SELECTED_STORE_PREF_KEY = stringPreferencesKey(SELECTED_STORE_KEY)
         private val ACCENT_COLOR_PREF_KEY = stringPreferencesKey(ACCENT_COLOR_KEY)
         private val APPEARANCE_MODE_PREF_KEY = stringPreferencesKey(APPEARANCE_MODE_KEY)
+        private val CURRENCY_CODE_PREF_KEY = stringPreferencesKey(CURRENCY_CODE_KEY)
         private val DID_COMPLETE_WELCOME_PREF_KEY = booleanPreferencesKey(DID_COMPLETE_WELCOME_KEY)
         private val CATALOG_MODE_PREF_KEY = stringPreferencesKey(CATALOG_MODE_KEY)
         private val CATALOG_VIEW_MODE_PREF_KEY = stringPreferencesKey(CATALOG_VIEW_MODE_KEY)

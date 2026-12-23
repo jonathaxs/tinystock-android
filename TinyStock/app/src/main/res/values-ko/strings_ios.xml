@@ -396,6 +396,12 @@
     <string name="settings_section_visual">화면</string>
     <string name="settings_language">언어</string>
     <string name="settings_language_hint">이 기기의 앱 설정을 엽니다.</string>
+    <string name="settings_currency_title">통화</string>
+    <string name="settings_currency_automatic">자동</string>
+    <string name="settings_currency_automatic_footer">이 기기 지역의 통화를 사용합니다.</string>
+    <string name="settings_currency_choose">통화 선택</string>
+    <string name="settings_currency_choose_footer">통화를 변경하면 가격 표시만 바뀝니다. 저장된 금액은 환산되지 않습니다.</string>
+    <string name="settings_currency_hint">탭하여 이 통화를 적용합니다.</string>
     <string name="settings_backup_title">백업</string>
     <string name="settings_appearance_title">화면 스타일</string>
     <string name="settings_appearance_mode_header">모드</string>

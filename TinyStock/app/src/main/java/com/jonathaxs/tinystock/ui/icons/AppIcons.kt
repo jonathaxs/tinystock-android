@@ -328,7 +328,7 @@ object AppIcons {
         }
     }
 
-    /** Equivale ao "brazilianrealsign" do iOS: nota de dinheiro com a moeda no meio. */
+    /** Equivale ao "banknote" do iOS: nota de dinheiro com a moeda no meio. */
     val Money: ImageVector by lazy {
         strokeIcon("Money") {
             moveTo(5f, 6.5f)

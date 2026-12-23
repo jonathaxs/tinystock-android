@@ -396,6 +396,12 @@
     <string name="settings_section_visual">显示</string>
     <string name="settings_language">语言</string>
     <string name="settings_language_hint">在此设备上打开应用设置。</string>
+    <string name="settings_currency_title">货币</string>
+    <string name="settings_currency_automatic">自动</string>
+    <string name="settings_currency_automatic_footer">使用此设备所在地区的货币。</string>
+    <string name="settings_currency_choose">选择货币</string>
+    <string name="settings_currency_choose_footer">更改货币只会改变价格的显示方式，已保存的金额不会换算。</string>
+    <string name="settings_currency_hint">轻点以使用此货币。</string>
     <string name="settings_backup_title">备份</string>
     <string name="settings_appearance_title">外观</string>
     <string name="settings_appearance_mode_header">模式</string>

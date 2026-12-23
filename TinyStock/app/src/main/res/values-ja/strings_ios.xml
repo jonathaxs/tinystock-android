@@ -396,6 +396,12 @@
     <string name="settings_section_visual">表示</string>
     <string name="settings_language">言語</string>
     <string name="settings_language_hint">この端末のアプリ設定を開きます。</string>
+    <string name="settings_currency_title">通貨</string>
+    <string name="settings_currency_automatic">自動</string>
+    <string name="settings_currency_automatic_footer">この端末の地域の通貨を使います。</string>
+    <string name="settings_currency_choose">通貨を選択</string>
+    <string name="settings_currency_choose_footer">通貨を変更しても、価格の表示だけが変わります。保存済みの金額は換算されません。</string>
+    <string name="settings_currency_hint">タップしてこの通貨にします。</string>
     <string name="settings_backup_title">バックアップ</string>
     <string name="settings_appearance_title">外観</string>
     <string name="settings_appearance_mode_header">モード</string>

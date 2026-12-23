@@ -1,8 +1,11 @@
 package com.jonathaxs.tinystock.core.format
 
+import com.jonathaxs.tinystock.core.model.AppCurrency
 import com.jonathaxs.tinystock.core.support.assertDecimal
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Before
 import org.junit.Test
 import java.math.BigDecimal
 import java.util.Locale
@@ -11,6 +14,16 @@ import java.util.Locale
 class CurrencyFormatterTest {
 
     private val localeBR: Locale = Locale.forLanguageTag("pt-BR")
+
+    @Before
+    fun setUp() {
+        AppCurrency.deviceLocale = { localeBR }
+    }
+
+    @After
+    fun tearDown() {
+        AppCurrency.deviceLocale = { Locale.getDefault() }
+    }
 
     // O formatador do JVM separa simbolo e numero com espaco nao quebravel; trocamos por espaco comum.
     private fun normalizedSpaces(text: String): String =

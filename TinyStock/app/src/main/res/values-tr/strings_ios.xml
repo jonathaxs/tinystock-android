@@ -396,6 +396,12 @@
     <string name="settings_section_visual">Ekran</string>
     <string name="settings_language">Dil</string>
     <string name="settings_language_hint">Bu cihazdaki uygulama ayarlarını açar.</string>
+    <string name="settings_currency_title">Para birimi</string>
+    <string name="settings_currency_automatic">Otomatik</string>
+    <string name="settings_currency_automatic_footer">Bu cihazın bölgesindeki para birimini kullanır.</string>
+    <string name="settings_currency_choose">Para birimi seçin</string>
+    <string name="settings_currency_choose_footer">Para birimini değiştirmek yalnızca fiyatların gösterimini değiştirir. Kayıtlı tutarlar dönüştürülmez.</string>
+    <string name="settings_currency_hint">Bu para birimini kullanmak için dokunun.</string>
     <string name="settings_backup_title">Yedeklemeler</string>
     <string name="settings_appearance_title">Görünüm</string>
     <string name="settings_appearance_mode_header">Mod</string>
