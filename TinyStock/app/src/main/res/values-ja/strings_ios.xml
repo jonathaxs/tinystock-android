@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">写真を削除</string>
 
     <!-- Product detail -->
+    <string name="product_delete">商品を削除</string>
     <string name="product_delete_confirm_title">この商品を削除しますか？</string>
     <string name="product_error_emptyName">商品名を入力してください。</string>
     <string name="product_error_duplicateName">このショップには同じ名前の商品がすでにあります。</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">ショップをゴミ箱に入れますか？</string>
     <string name="stores_trash_confirm_message">「%s」とすべてのデータは30日間ゴミ箱に保管された後、完全に削除されます。</string>
     <string name="stores_delete_confirm_title">ショップを完全に削除しますか？</string>
+    <string name="stores_eraseAll">すべて削除</string>
+    <string name="stores_eraseAll_confirm_title">すべて削除しますか？</string>
     <string name="settings_store_manage">ショップを管理</string>
 
     <!-- Data store error -->

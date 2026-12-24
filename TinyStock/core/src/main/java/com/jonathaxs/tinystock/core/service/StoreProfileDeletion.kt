@@ -1,9 +1,11 @@
 package com.jonathaxs.tinystock.core.service
 
+import com.jonathaxs.tinystock.core.data.ImageFileStore
 import com.jonathaxs.tinystock.core.data.TinyStockStore
 import com.jonathaxs.tinystock.core.model.StoreProfile
 import com.jonathaxs.tinystock.core.model.StoreScope
 import com.jonathaxs.tinystock.core.util.ensure
+import kotlinx.coroutines.CancellationException
 import java.time.Instant
 import java.time.ZoneId
 import java.util.UUID
@@ -149,6 +151,57 @@ object StoreDeletionService {
             store = store,
         )
         reordered.firstOrNull()
+    }
+
+    /** Soma os dados de todas as lojas (ativas, arquivadas e na lixeira) para a confirmacao de Apagar tudo. */
+    suspend fun eraseAllSummary(store: TinyStockStore): StoreDeletionSummary = StoreDeletionSummary(
+        productCount = store.allProducts().size,
+        variantCount = store.allVariants().size,
+        stockMovementCount = store.allMovements().size,
+        orderCount = store.allOrders().size,
+    )
+
+    /**
+     * Apaga os dados de todas as lojas e deixa so a loja inicial, vazia, como na primeira abertura.
+     * [defaultStoreName] e o nome padrao ja traduzido pela UI.
+     */
+    suspend fun eraseAllData(
+        defaultStoreName: String,
+        date: Instant = Instant.now(),
+        images: ImageFileStore,
+        store: TinyStockStore,
+    ): StoreProfile {
+        val files = mutableSetOf<String>()
+        val initial = store.inTransaction {
+            store.stores().mapNotNullTo(files) { it.imageFileName }
+            store.allProducts().mapNotNullTo(files) { it.imageFileName }
+            store.allVariants().mapNotNullTo(files) { it.imageFileName }
+
+            for (order in store.allOrders()) store.deleteOrder(order.id)
+            for (movement in store.allMovements()) store.deleteMovement(movement.id)
+            for (variant in store.allVariants()) store.deleteVariant(variant.id)
+            for (product in store.allProducts()) store.deleteProduct(product.id)
+            for (profile in store.stores()) store.deleteStore(profile.id)
+
+            val created = StoreProfile(
+                id = StoreScope.PRIMARY_STORE_ID,
+                name = defaultStoreName,
+                createdAt = date,
+                updatedAt = date,
+            )
+            store.saveStore(created)
+            created
+        }
+        // Depois de confirmar, as fotos ficam sem dono. Falha aqui so deixa arquivo sobrando.
+        for (name in files) {
+            try {
+                images.delete(name)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+            }
+        }
+        return initial
     }
 
     private suspend fun validateDeletion(

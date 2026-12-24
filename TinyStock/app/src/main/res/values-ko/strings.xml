@@ -27,6 +27,9 @@
     <!-- Exclusao de loja: eventos ficam na agenda do aparelho, nao no Calendario do iPhone. -->
     <string name="stores_delete_confirm_message">\"%1$s\" 스토어와 모든 데이터가 영구 삭제됩니다:\n\n상품: %2$s\n옵션: %3$s\n재고 변동: %4$s\n주문: %5$s\n\n휴대폰 캘린더에 이미 저장된 일정은 변경되지 않습니다. 이 작업은 취소할 수 없습니다.</string>
 
+    <!-- Apagar tudo: sem iCloud no Android. -->
+    <string name="stores_eraseAll_confirm_message">보관된 스토어와 휴지통의 스토어를 포함해 모든 스토어와 데이터가 영구 삭제됩니다:\n\n상품: %1$s\n옵션: %2$s\n재고 변동: %3$s\n주문: %4$s\n\n사본을 보관하려면 먼저 백업을 내보내세요. 이 작업은 취소할 수 없습니다.</string>
+
     <!-- Exportar o backup: falha ao gravar o arquivo escolhido. -->
     <string name="settings_backup_error_export">백업 파일을 저장할 수 없습니다. 다시 시도하세요.</string>
 

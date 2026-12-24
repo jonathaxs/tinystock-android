@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Foto verwijderen</string>
 
     <!-- Product detail -->
+    <string name="product_delete">Product verwijderen</string>
     <string name="product_delete_confirm_title">Dit product verwijderen?</string>
     <string name="product_error_emptyName">Voer een naam in voor het product.</string>
     <string name="product_error_duplicateName">Er bestaat al een product met deze naam in deze winkel.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">Winkel naar de prullenmand verplaatsen?</string>
     <string name="stores_trash_confirm_message">\"%s\" en alle bijbehorende gegevens blijven 30 dagen in de prullenmand staan voordat ze definitief worden verwijderd.</string>
     <string name="stores_delete_confirm_title">Winkel definitief verwijderen?</string>
+    <string name="stores_eraseAll">Alles verwijderen</string>
+    <string name="stores_eraseAll_confirm_title">Alles verwijderen?</string>
     <string name="settings_store_manage">Winkels beheren</string>
 
     <!-- Data store error -->

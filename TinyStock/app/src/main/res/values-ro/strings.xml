@@ -27,6 +27,9 @@
     <!-- Exclusao de loja: eventos ficam na agenda do aparelho, nao no Calendario do iPhone. -->
     <string name="stores_delete_confirm_message">\"%1$s\" și toate datele sale vor fi șterse definitiv:\n\nProduse: %2$s\nVariante: %3$s\nMișcări de stoc: %4$s\nComenzi: %5$s\n\nEvenimentele salvate deja în calendarul telefonului nu vor fi modificate. Această acțiune nu poate fi anulată.</string>
 
+    <!-- Apagar tudo: sem iCloud no Android. -->
+    <string name="stores_eraseAll_confirm_message">Toate magazinele și datele lor vor fi șterse definitiv, inclusiv cele arhivate și cele din Coșul de gunoi:\n\nProduse: %1$s\nVariante: %2$s\nMișcări de stoc: %3$s\nComenzi: %4$s\n\nPentru a păstra o copie, exportă mai întâi un backup. Această acțiune nu poate fi anulată.</string>
+
     <!-- Exportar o backup: falha ao gravar o arquivo escolhido. -->
     <string name="settings_backup_error_export">Fișierul de backup nu a putut fi salvat. Încearcă din nou.</string>
 

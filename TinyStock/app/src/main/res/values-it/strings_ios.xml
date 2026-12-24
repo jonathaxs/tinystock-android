@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Rimuovi foto</string>
 
     <!-- Product detail -->
+    <string name="product_delete">Elimina prodotto</string>
     <string name="product_delete_confirm_title">Eliminare questo prodotto?</string>
     <string name="product_error_emptyName">Inserisci un nome per il prodotto.</string>
     <string name="product_error_duplicateName">Esiste già un prodotto con questo nome in questo negozio.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">Spostare il negozio nel Cestino?</string>
     <string name="stores_trash_confirm_message">\"%s\" e tutti i suoi dati rimarranno nel Cestino per 30 giorni prima di essere eliminati definitivamente.</string>
     <string name="stores_delete_confirm_title">Eliminare definitivamente il negozio?</string>
+    <string name="stores_eraseAll">Elimina tutto</string>
+    <string name="stores_eraseAll_confirm_title">Eliminare tutto?</string>
     <string name="settings_store_manage">Gestisci negozi</string>
 
     <!-- Data store error -->

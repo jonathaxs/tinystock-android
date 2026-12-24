@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">移除照片</string>
 
     <!-- Product detail -->
+    <string name="product_delete">删除商品</string>
     <string name="product_delete_confirm_title">删除此商品？</string>
     <string name="product_error_emptyName">请输入商品名称。</string>
     <string name="product_error_duplicateName">此店铺中已存在同名商品。</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">将店铺移至回收站？</string>
     <string name="stores_trash_confirm_message">“%s”及其所有数据将在回收站中保留 30 天，之后将被永久删除。</string>
     <string name="stores_delete_confirm_title">永久删除店铺？</string>
+    <string name="stores_eraseAll">全部删除</string>
+    <string name="stores_eraseAll_confirm_title">全部删除？</string>
     <string name="settings_store_manage">管理店铺</string>
 
     <!-- Data store error -->

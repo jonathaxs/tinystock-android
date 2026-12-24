@@ -27,6 +27,9 @@
     <!-- Exclusao de loja: eventos ficam na agenda do aparelho, nao no Calendario do iPhone. -->
     <string name="stores_delete_confirm_message">“%1$s”及其所有数据将被永久删除：\n\n商品：%2$s\n规格：%3$s\n库存变动：%4$s\n订单：%5$s\n\n已保存在手机日历中的日程不会受到影响。此操作无法撤销。</string>
 
+    <!-- Apagar tudo: sem iCloud no Android. -->
+    <string name="stores_eraseAll_confirm_message">所有店铺及其数据将被永久删除，包括已归档和回收站中的店铺：\n\n商品：%1$s\n规格：%2$s\n库存变动：%3$s\n订单：%4$s\n\n如需保留副本，请先导出备份。此操作无法撤销。</string>
+
     <!-- Exportar o backup: falha ao gravar o arquivo escolhido. -->
     <string name="settings_backup_error_export">无法保存备份文件，请重试。</string>
 

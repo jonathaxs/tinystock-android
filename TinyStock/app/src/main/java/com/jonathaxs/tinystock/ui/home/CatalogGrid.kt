@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Create
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.ShoppingCart
@@ -89,6 +90,7 @@ enum class ProductAction(val titleRes: Int) {
     EditVariant(R.string.product_variant_edit_title),
     Edit(R.string.product_form_title_edit),
     Details(R.string.products_details),
+    Delete(R.string.product_delete),
 }
 
 private val GridMinTile = 100.dp
@@ -170,7 +172,7 @@ fun ProductCatalogGrid(
     }
 }
 
-/** Balao com o nome, "estoque · preco" e as 6 acoes, no estilo do Adicionar. */
+/** Balao com o nome, "estoque · preco" e as 7 acoes, no estilo do Adicionar. */
 @Composable
 internal fun ProductActionsPopover(product: Product, quantity: String, onPick: (ProductAction) -> Unit) {
     Column(
@@ -196,12 +198,18 @@ internal fun ProductActionsPopover(product: Product, quantity: String, onPick: (
                 ProductAction.EditVariant to Icons.Filled.Create,
                 ProductAction.Edit to Icons.Filled.Edit,
                 ProductAction.Details to Icons.Filled.Info,
+                ProductAction.Delete to Icons.Filled.Delete,
             )
             rows.forEachIndexed { index, (action, icon) ->
                 if (index > 0) {
                     HorizontalDivider(Modifier.padding(start = 50.dp), color = MaterialTheme.colorScheme.outlineVariant)
                 }
-                PopoverActionRow(icon, stringResource(action.titleRes), { onPick(action) })
+                PopoverActionRow(
+                    icon,
+                    stringResource(action.titleRes),
+                    { onPick(action) },
+                    destructive = action == ProductAction.Delete,
+                )
             }
         }
     }

@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Elimină fotografia</string>
 
     <!-- Product detail -->
+    <string name="product_delete">Șterge produsul</string>
     <string name="product_delete_confirm_title">Ștergi acest produs?</string>
     <string name="product_error_emptyName">Introdu un nume pentru produs.</string>
     <string name="product_error_duplicateName">Există deja un produs cu acest nume în acest magazin.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">Muți magazinul în Coșul de gunoi?</string>
     <string name="stores_trash_confirm_message">\"%s\" și toate datele sale vor rămâne în Coșul de gunoi timp de 30 de zile înainte de a fi șterse definitiv.</string>
     <string name="stores_delete_confirm_title">Ștergi definitiv magazinul?</string>
+    <string name="stores_eraseAll">Șterge tot</string>
+    <string name="stores_eraseAll_confirm_title">Ștergi tot?</string>
     <string name="settings_store_manage">Gestionează magazinele</string>
 
     <!-- Data store error -->

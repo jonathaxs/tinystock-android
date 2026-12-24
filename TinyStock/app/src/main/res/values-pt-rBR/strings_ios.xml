@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Remover foto</string>
 
     <!-- Detalhe do produto -->
+    <string name="product_delete">Excluir produto</string>
     <string name="product_delete_confirm_title">Excluir este produto?</string>
     <string name="product_error_emptyName">Informe um nome para o produto.</string>
     <string name="product_error_duplicateName">Já existe um produto com esse nome nesta loja.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">Mover loja para a Lixeira?</string>
     <string name="stores_trash_confirm_message">\"%s\" e todos os seus dados permanecerão na Lixeira por 30 dias antes da exclusão permanente.</string>
     <string name="stores_delete_confirm_title">Excluir loja permanentemente?</string>
+    <string name="stores_eraseAll">Apagar tudo</string>
+    <string name="stores_eraseAll_confirm_title">Apagar tudo?</string>
     <string name="settings_store_manage">Gerenciar lojas</string>
 
     <!-- Erro do banco de dados -->

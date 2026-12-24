@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Quitar foto</string>
 
     <!-- Product detail -->
+    <string name="product_delete">Eliminar producto</string>
     <string name="product_delete_confirm_title">¿Eliminar este producto?</string>
     <string name="product_error_emptyName">Ingresa un nombre para el producto.</string>
     <string name="product_error_duplicateName">Ya existe un producto con este nombre en esta tienda.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">¿Mover tienda a la Papelera?</string>
     <string name="stores_trash_confirm_message">\"%s\" y todos sus datos permanecerán en la Papelera durante 30 días antes de eliminarse permanentemente.</string>
     <string name="stores_delete_confirm_title">¿Eliminar tienda permanentemente?</string>
+    <string name="stores_eraseAll">Eliminar todo</string>
+    <string name="stores_eraseAll_confirm_title">¿Eliminar todo?</string>
     <string name="settings_store_manage">Administrar tiendas</string>
 
     <!-- Data store error -->

@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Usuń zdjęcie</string>
 
     <!-- Product detail -->
+    <string name="product_delete">Usuń produkt</string>
     <string name="product_delete_confirm_title">Usunąć ten produkt?</string>
     <string name="product_error_emptyName">Wpisz nazwę produktu.</string>
     <string name="product_error_duplicateName">Produkt o tej nazwie już istnieje w tym sklepie.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">Przenieść sklep do Kosza?</string>
     <string name="stores_trash_confirm_message">Sklep \"%s\" i wszystkie jego dane pozostaną w Koszu przez 30 dni, zanim zostaną trwale usunięte.</string>
     <string name="stores_delete_confirm_title">Trwale usunąć sklep?</string>
+    <string name="stores_eraseAll">Usuń wszystko</string>
+    <string name="stores_eraseAll_confirm_title">Usunąć wszystko?</string>
     <string name="settings_store_manage">Zarządzaj sklepami</string>
 
     <!-- Data store error -->

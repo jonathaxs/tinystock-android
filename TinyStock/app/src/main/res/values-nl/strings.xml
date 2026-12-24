@@ -27,6 +27,9 @@
     <!-- Exclusao de loja: eventos ficam na agenda do aparelho, nao no Calendario do iPhone. -->
     <string name="stores_delete_confirm_message">\"%1$s\" en alle bijbehorende gegevens worden definitief verwijderd:\n\nProducten: %2$s\nVarianten: %3$s\nVoorraadmutaties: %4$s\nBestellingen: %5$s\n\nActiviteiten die al in de telefoonagenda zijn opgeslagen, worden niet gewijzigd. Deze actie kan niet ongedaan worden gemaakt.</string>
 
+    <!-- Apagar tudo: sem iCloud no Android. -->
+    <string name="stores_eraseAll_confirm_message">Alle winkels en hun gegevens worden definitief verwijderd, ook gearchiveerde winkels en winkels in de prullenmand:\n\nProducten: %1$s\nVarianten: %2$s\nVoorraadmutaties: %3$s\nBestellingen: %4$s\n\nExporteer eerst een back-up als je een kopie wilt bewaren. Deze actie kan niet ongedaan worden gemaakt.</string>
+
     <!-- Exportar o backup: falha ao gravar o arquivo escolhido. -->
     <string name="settings_backup_error_export">Het back-upbestand kon niet worden opgeslagen. Probeer het opnieuw.</string>
 

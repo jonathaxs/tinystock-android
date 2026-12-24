@@ -27,6 +27,9 @@
     <!-- Exclusao de loja: eventos ficam na agenda do aparelho, nao no Calendario do iPhone. -->
     <string name="stores_delete_confirm_message">「%1$s」とすべてのデータが完全に削除されます：\n\n商品：%2$s\nバリエーション：%3$s\n在庫変動：%4$s\n注文：%5$s\n\n端末のカレンダーに保存済みの予定は変更されません。この操作は取り消せません。</string>
 
+    <!-- Apagar tudo: sem iCloud no Android. -->
+    <string name="stores_eraseAll_confirm_message">アーカイブ済みやゴミ箱内のショップも含め、すべてのショップとデータが完全に削除されます：\n\n商品：%1$s\nバリエーション：%2$s\n在庫変動：%3$s\n注文：%4$s\n\nデータを残したい場合は、先にバックアップを書き出してください。この操作は取り消せません。</string>
+
     <!-- Exportar o backup: falha ao gravar o arquivo escolhido. -->
     <string name="settings_backup_error_export">バックアップファイルを保存できませんでした。もう一度お試しください。</string>
 

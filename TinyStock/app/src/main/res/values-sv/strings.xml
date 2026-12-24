@@ -27,6 +27,9 @@
     <!-- Exclusao de loja: eventos ficam na agenda do aparelho, nao no Calendario do iPhone. -->
     <string name="stores_delete_confirm_message">\"%1$s\" och all tillhörande data raderas permanent:\n\nProdukter: %2$s\nVarianter: %3$s\nLagerrörelser: %4$s\nBeställningar: %5$s\n\nHändelser som redan sparats i telefonens kalender ändras inte. Åtgärden kan inte ångras.</string>
 
+    <!-- Apagar tudo: sem iCloud no Android. -->
+    <string name="stores_eraseAll_confirm_message">Alla butiker och deras data raderas permanent, även arkiverade butiker och de i papperskorgen:\n\nProdukter: %1$s\nVarianter: %2$s\nLagerrörelser: %3$s\nBeställningar: %4$s\n\nExportera en säkerhetskopia först om du vill behålla en kopia. Åtgärden kan inte ångras.</string>
+
     <!-- Exportar o backup: falha ao gravar o arquivo escolhido. -->
     <string name="settings_backup_error_export">Säkerhetskopian kunde inte sparas. Försök igen.</string>
 

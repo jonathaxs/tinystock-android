@@ -27,6 +27,9 @@
     <!-- Exclusao de loja: eventos ficam na agenda do aparelho, nao no Calendario do iPhone. -->
     <string name="stores_delete_confirm_message">\"%1$s\" ve tüm verileri kalıcı olarak silinecek:\n\nÜrünler: %2$s\nVaryantlar: %3$s\nStok hareketleri: %4$s\nSiparişler: %5$s\n\nTelefon takvimine kaydedilmiş etkinlikler değiştirilmeyecek. Bu işlem geri alınamaz.</string>
 
+    <!-- Apagar tudo: sem iCloud no Android. -->
+    <string name="stores_eraseAll_confirm_message">Arşivlenenler ve Çöp Kutusundakiler dahil tüm mağazalar ve verileri kalıcı olarak silinecek:\n\nÜrünler: %1$s\nVaryantlar: %2$s\nStok hareketleri: %3$s\nSiparişler: %4$s\n\nBir kopya saklamak için önce yedeği dışa aktar. Bu işlem geri alınamaz.</string>
+
     <!-- Exportar o backup: falha ao gravar o arquivo escolhido. -->
     <string name="settings_backup_error_export">Yedek dosyası kaydedilemedi. Tekrar deneyin.</string>
 

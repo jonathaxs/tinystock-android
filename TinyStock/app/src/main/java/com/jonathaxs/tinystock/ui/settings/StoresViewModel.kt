@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.jonathaxs.tinystock.R
 import com.jonathaxs.tinystock.container
 import com.jonathaxs.tinystock.core.data.TinyStockStore
 import com.jonathaxs.tinystock.core.model.StoreProfile
@@ -54,6 +55,10 @@ class StoresViewModel(application: Application) : AndroidViewModel(application) 
     var deletionRequest by mutableStateOf<StoreDeletionRequest?>(null)
         private set
 
+    /** Resumo do que Apagar tudo vai excluir, aguardando confirmacao. */
+    var eraseRequest by mutableStateOf<StoreDeletionSummary?>(null)
+        private set
+
     /** Erro da ultima operacao, exibido num alerta. */
     var error by mutableStateOf<FormError?>(null)
         private set
@@ -68,6 +73,10 @@ class StoresViewModel(application: Application) : AndroidViewModel(application) 
 
     fun cancelDeletion() {
         deletionRequest = null
+    }
+
+    fun cancelEraseAll() {
+        eraseRequest = null
     }
 
     fun clearError() {
@@ -173,6 +182,31 @@ class StoresViewModel(application: Application) : AndroidViewModel(application) 
                     onSelectStore(target)
                 }
             }.onFailure { error = storeErrorMessage(it) }
+        }
+    }
+
+    /** Conta os dados de todas as lojas antes de pedir a confirmacao de Apagar tudo. */
+    fun requestEraseAll() {
+        viewModelScope.launch {
+            runCatching { StoreDeletionService.eraseAllSummary(store) }
+                .onSuccess { eraseRequest = it }
+                .onFailure { error = storeErrorMessage(it) }
+        }
+    }
+
+    /** Apaga os dados de todas as lojas; [onErased] recebe a loja inicial, vazia, para recomecar. */
+    fun eraseAll(onErased: (StoreProfile) -> Unit) {
+        eraseRequest = null
+        viewModelScope.launch {
+            runCatching {
+                StoreDeletionService.eraseAllData(
+                    defaultStoreName = getApplication<Application>().getString(R.string.store_default_name),
+                    images = getApplication<Application>().container.images,
+                    store = store,
+                )
+            }
+                .onSuccess(onErased)
+                .onFailure { error = storeErrorMessage(it) }
         }
     }
 }

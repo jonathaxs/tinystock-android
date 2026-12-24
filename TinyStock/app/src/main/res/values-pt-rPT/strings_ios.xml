@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Remover foto</string>
 
     <!-- Product detail -->
+    <string name="product_delete">Apagar produto</string>
     <string name="product_delete_confirm_title">Apagar este produto?</string>
     <string name="product_error_emptyName">Introduza um nome para o produto.</string>
     <string name="product_error_duplicateName">Já existe um produto com este nome nesta loja.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">Mover loja para o Lixo?</string>
     <string name="stores_trash_confirm_message">\"%s\" e todos os respetivos dados ficam no Lixo durante 30 dias antes de serem apagados permanentemente.</string>
     <string name="stores_delete_confirm_title">Apagar loja permanentemente?</string>
+    <string name="stores_eraseAll">Apagar tudo</string>
+    <string name="stores_eraseAll_confirm_title">Apagar tudo?</string>
     <string name="settings_store_manage">Gerir lojas</string>
 
     <!-- Data store error -->

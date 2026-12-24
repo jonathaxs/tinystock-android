@@ -139,15 +139,20 @@ fun PopoverTitle(text: String) {
     )
 }
 
-/** Linha de acao de um balao: icone na cor de destaque e texto. Desligada fica cinza. */
+/** Linha de acao de um balao: icone na cor de destaque e texto. Desligada fica cinza; [destructive] fica vermelha. */
 @Composable
 fun PopoverActionRow(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     text: String,
     onClick: () -> Unit,
     enabled: Boolean = true,
+    destructive: Boolean = false,
 ) {
-    val color = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+    val color = when {
+        !enabled -> MaterialTheme.colorScheme.onSurfaceVariant
+        destructive -> MaterialTheme.colorScheme.error
+        else -> MaterialTheme.colorScheme.primary
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -160,7 +165,7 @@ fun PopoverActionRow(
         androidx.compose.material3.Text(
             text = text,
             style = MaterialTheme.typography.bodyLarge,
-            color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (enabled && !destructive) MaterialTheme.colorScheme.onSurface else color,
         )
     }
 }

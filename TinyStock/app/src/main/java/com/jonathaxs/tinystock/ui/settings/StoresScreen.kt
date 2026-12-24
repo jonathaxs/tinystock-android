@@ -54,6 +54,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jonathaxs.tinystock.R
 import com.jonathaxs.tinystock.core.model.AppAccentColor
 import com.jonathaxs.tinystock.core.model.StoreProfile
+import com.jonathaxs.tinystock.core.service.StoreDeletionSummary
 import com.jonathaxs.tinystock.ui.components.AppGroupedCard
 import com.jonathaxs.tinystock.ui.components.AppPage
 import com.jonathaxs.tinystock.ui.components.AppSectionLabel
@@ -86,6 +87,7 @@ fun StoresScreen(
     onEditStore: (StoreProfile) -> Unit,
     onOpenArchived: () -> Unit,
     onOpenTrash: () -> Unit,
+    onAllDataErased: (StoreProfile) -> Unit,
     onBack: () -> Unit,
     viewModel: StoresViewModel = viewModel(),
 ) {
@@ -121,6 +123,7 @@ fun StoresScreen(
                                 onMoveDown = { viewModel.moveActiveStore(store, up = false) },
                                 onArchive = { viewModel.archive(store, selectedStoreID, onSelectStore) },
                                 onMoveToTrash = { viewModel.requestTrash(store) },
+                                onEraseAll = viewModel::requestEraseAll,
                             )
                         }
                     } + listOf {
@@ -167,6 +170,14 @@ fun StoresScreen(
         )
     }
 
+    viewModel.eraseRequest?.let { summary ->
+        EraseAllDialog(
+            summary = summary,
+            onDismiss = viewModel::cancelEraseAll,
+            onConfirm = { viewModel.eraseAll(onAllDataErased) },
+        )
+    }
+
     StoreErrorAlert(error = viewModel.error, onDismiss = viewModel::clearError)
 }
 
@@ -183,15 +194,12 @@ private fun ActiveStoreRow(
     onMoveDown: () -> Unit,
     onArchive: () -> Unit,
     onMoveToTrash: () -> Unit,
+    onEraseAll: () -> Unit,
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
     val selectHint = stringResource(R.string.stores_select_hint)
     val actionsLabel = stringResource(R.string.stores_actions_accessibility, store.name)
-    val destructiveColor = if (canDeactivate) {
-        MaterialTheme.colorScheme.error
-    } else {
-        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-    }
+    val destructiveColor = MaterialTheme.colorScheme.error
 
     Row(
         Modifier
@@ -263,13 +271,14 @@ private fun ActiveStoreRow(
                         onArchive()
                     },
                 )
+                // A unica loja ativa nao vai para a lixeira; no lugar entra apagar tudo e recomecar.
+                val removeLabel = if (canDeactivate) R.string.stores_moveToTrash else R.string.stores_eraseAll
                 DropdownMenuItem(
-                    text = { Text(stringResource(R.string.stores_moveToTrash), color = destructiveColor) },
+                    text = { Text(stringResource(removeLabel), color = destructiveColor) },
                     leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null, tint = destructiveColor) },
-                    enabled = canDeactivate,
                     onClick = {
                         menuExpanded = false
-                        onMoveToTrash()
+                        if (canDeactivate) onMoveToTrash() else onEraseAll()
                     },
                 )
             }
@@ -422,6 +431,41 @@ internal fun TrashStoreDialog(
                     text = stringResource(R.string.stores_moveToTrash),
                     color = MaterialTheme.colorScheme.error,
                 )
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.common_cancel))
+            }
+        },
+    )
+}
+
+/** Confirmacao de Apagar tudo, com a contagem do que sera excluido. */
+@Composable
+private fun EraseAllDialog(
+    summary: StoreDeletionSummary,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    val numbers = NumberFormat.getIntegerInstance()
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.stores_eraseAll_confirm_title)) },
+        text = {
+            Text(
+                stringResource(
+                    R.string.stores_eraseAll_confirm_message,
+                    numbers.format(summary.productCount),
+                    numbers.format(summary.variantCount),
+                    numbers.format(summary.stockMovementCount),
+                    numbers.format(summary.orderCount),
+                ),
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text(stringResource(R.string.stores_eraseAll), color = MaterialTheme.colorScheme.error)
             }
         },
         dismissButton = {

@@ -27,6 +27,9 @@
     <!-- Exclusao de loja: eventos ficam na agenda do aparelho, nao no Calendario do iPhone. -->
     <string name="stores_delete_confirm_message">Sklep \"%1$s\" i wszystkie jego dane zostaną trwale usunięte:\n\nProdukty: %2$s\nWarianty: %3$s\nRuchy magazynowe: %4$s\nZamówienia: %5$s\n\nWydarzenia zapisane już w kalendarzu telefonu nie zostaną zmienione. Tej operacji nie można cofnąć.</string>
 
+    <!-- Apagar tudo: sem iCloud no Android. -->
+    <string name="stores_eraseAll_confirm_message">Wszystkie sklepy i ich dane zostaną trwale usunięte, także zarchiwizowane i te w Koszu:\n\nProdukty: %1$s\nWarianty: %2$s\nRuchy magazynowe: %3$s\nZamówienia: %4$s\n\nAby zachować kopię, najpierw wyeksportuj kopię zapasową. Tej operacji nie można cofnąć.</string>
+
     <!-- Exportar o backup: falha ao gravar o arquivo escolhido. -->
     <string name="settings_backup_error_export">Nie udało się zapisać pliku kopii zapasowej. Spróbuj ponownie.</string>
 

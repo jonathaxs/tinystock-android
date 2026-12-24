@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Ta bort foto</string>
 
     <!-- Product detail -->
+    <string name="product_delete">Radera produkt</string>
     <string name="product_delete_confirm_title">Radera den här produkten?</string>
     <string name="product_error_emptyName">Ange ett namn för produkten.</string>
     <string name="product_error_duplicateName">Det finns redan en produkt med det här namnet i den här butiken.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">Flytta butiken till papperskorgen?</string>
     <string name="stores_trash_confirm_message">\"%s\" och all tillhörande data ligger kvar i papperskorgen i 30 dagar innan den raderas permanent.</string>
     <string name="stores_delete_confirm_title">Radera butiken permanent?</string>
+    <string name="stores_eraseAll">Radera allt</string>
+    <string name="stores_eraseAll_confirm_title">Radera allt?</string>
     <string name="settings_store_manage">Hantera butiker</string>
 
     <!-- Data store error -->

@@ -230,9 +230,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { preferences.setCalendarExportEnabled(value) }
     }
 
+    /** Muda a cada reabertura, para as boas-vindas comecarem da primeira etapa. */
+    var welcomeAttempt by mutableStateOf(0)
+        private set
+
     /** Cinco toques no icone do Sobre: volta para as boas-vindas. */
     fun reopenWelcome() {
+        welcomeAttempt += 1
         viewModelScope.launch { preferences.setDidCompleteWelcome(false) }
+    }
+
+    /** Apagar tudo: abre a loja inicial, agora vazia, e volta para as boas-vindas. */
+    fun onAllDataErased(initial: StoreProfile) {
+        val session = session ?: return
+        viewModelScope.launch {
+            runCatching { session.select(initial) }
+            selectedID.value = session.selectedStoreID
+            reopenWelcome()
+        }
     }
 
     fun completeWelcome() {

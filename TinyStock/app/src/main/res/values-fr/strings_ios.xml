@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Supprimer la photo</string>
 
     <!-- Product detail -->
+    <string name="product_delete">Supprimer le produit</string>
     <string name="product_delete_confirm_title">Supprimer ce produit ?</string>
     <string name="product_error_emptyName">Entrez un nom pour le produit.</string>
     <string name="product_error_duplicateName">Un produit portant ce nom existe déjà dans cette boutique.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">Placer la boutique dans la Corbeille ?</string>
     <string name="stores_trash_confirm_message">\"%s\" et toutes ses données resteront dans la Corbeille pendant 30 jours avant d\'être supprimées définitivement.</string>
     <string name="stores_delete_confirm_title">Supprimer définitivement la boutique ?</string>
+    <string name="stores_eraseAll">Tout supprimer</string>
+    <string name="stores_eraseAll_confirm_title">Tout supprimer ?</string>
     <string name="settings_store_manage">Gérer les boutiques</string>
 
     <!-- Data store error -->

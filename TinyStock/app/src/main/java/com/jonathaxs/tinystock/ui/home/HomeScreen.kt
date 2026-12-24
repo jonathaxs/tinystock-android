@@ -6,10 +6,13 @@ import androidx.compose.animation.BoundsTransform
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.animateBounds
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -159,8 +162,12 @@ fun HomeScreen(
         onDelete = viewModel::requestDeletion,
         onMove = viewModel::move,
     )
+    // Apagar pede a confirmacao aqui mesmo; as outras acoes abrem telas.
+    val onCatalogAction = { action: ProductAction, product: Product ->
+        if (action == ProductAction.Delete) viewModel.requestDeletion(product) else onProductAction(action, product)
+    }
     val catalog: LazyListScope.() -> Unit = {
-        catalogItems(data, filtered, search, { search = it }, mode, viewMode, viewModel::setCatalogMode, onProductAction, onEditVariant, editing)
+        catalogItems(data, filtered, search, { search = it }, mode, viewMode, viewModel::setCatalogMode, onCatalogAction, onEditVariant, editing)
     }
     LaunchedEffect(data.loaded && data.products.isEmpty()) {
         if (data.loaded && data.products.isEmpty()) viewModel.stopEditing()
@@ -297,27 +304,22 @@ private fun ProductList(
     onProductAction: (ProductAction, Product) -> Unit,
     editing: CatalogEditing,
 ) {
+    // Em Editar o texto anda para a direita por causa do botao de apagar, e o divisor acompanha.
+    val dividerInset by animateDpAsState(if (editing.isEditing) 116.dp else 80.dp, label = "catalogDivider")
     AppGroupedCard(
         rows = filtered.mapIndexed { index, product ->
             {
-                if (editing.isEditing) {
-                    EditableProductRow(
-                        product = product,
-                        variants = data.variants,
-                        canMoveUp = editing.canMove && index > 0,
-                        canMoveDown = editing.canMove && index < filtered.lastIndex,
-                        showsMove = editing.canMove,
-                        onEdit = { onProductAction(ProductAction.Edit, product) },
-                        onDelete = { editing.onDelete(product) },
-                        onMove = { offset -> editing.onMove(product, offset) },
-                    )
-                } else {
-                    ProductRow(product, data.variants, onProductAction)
-                }
+                ProductRow(
+                    product = product,
+                    variants = data.variants,
+                    editing = editing,
+                    canMoveUp = index > 0,
+                    canMoveDown = index < filtered.lastIndex,
+                    onAction = onProductAction,
+                )
             }
         },
-        // Em Editar o texto anda para a direita por causa do botao de apagar.
-        dividerInset = if (editing.isEditing) 132.dp else 80.dp,
+        dividerInset = dividerInset,
     )
 }
 
@@ -594,6 +596,7 @@ private fun CatalogHeader(mode: CatalogMode, onModeChange: (CatalogMode) -> Unit
         }
         Row(
             modifier = Modifier
+                .align(Alignment.CenterStart)
                 .clickable(role = Role.Button, onClickLabel = stringResource(R.string.products_mode)) { expanded = true }
                 .padding(horizontal = 4.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -635,51 +638,96 @@ private fun NoResults(search: String) {
     )
 }
 
+/**
+ * Linha do produto. Fora do Editar o toque abre o balao de acoes; no Editar o botao de apagar entra pela
+ * esquerda, as setas de reordenar pela direita (fazem o papel do arrastar do iOS) e o toque abre o editor.
+ */
 @Composable
-private fun ProductRow(product: Product, variants: List<ProductVariant>, onAction: (ProductAction, Product) -> Unit) {
+private fun ProductRow(
+    product: Product,
+    variants: List<ProductVariant>,
+    editing: CatalogEditing,
+    canMoveUp: Boolean,
+    canMoveDown: Boolean,
+    onAction: (ProductAction, Product) -> Unit,
+) {
     val quantity = NumberFormat.getNumberInstance().format(ProductVariantService.displayedQuantity(product, variants))
+    val isEditing = editing.isEditing
     var open by rememberSaveable(product.id) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val startPadding by animateDpAsState(if (isEditing) 0.dp else 14.dp, label = "productRowStart")
     Box {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.products_grid_hint)) { open = true }
-            .padding(horizontal = 14.dp, vertical = 10.dp)
-            .semantics(mergeDescendants = true) { },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        ProductImage(product.imageFileName, modifier = Modifier.catalogMorph("image-${product.id}"))
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                product.name,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 17.sp,
-                modifier = Modifier.catalogMorph("name-${product.id}"),
-            )
-            Text(
-                stringResource(R.string.products_catalog_quantity, quantity),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                CurrencyFormatter.string(product.salePrice),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-    // Mesmo balao de acoes da grade (no iOS a lista abre a folha de acoes).
-    AppPopover(expanded = open, onDismiss = { open = false }) {
-        ProductActionsPopover(product, stringResource(R.string.products_catalog_quantity, quantity)) { action ->
-            open = false
-            scope.launch {
-                delay(200)
-                onAction(action, product)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            AnimatedVisibility(
+                visible = isEditing,
+                enter = fadeIn() + expandHorizontally(expandFrom = Alignment.End),
+                exit = fadeOut() + shrinkHorizontally(shrinkTowards = Alignment.End),
+            ) {
+                IconButton(onClick = { editing.onDelete(product) }, modifier = Modifier.padding(start = 2.dp)) {
+                    Icon(
+                        Icons.Filled.Delete,
+                        contentDescription = stringResource(R.string.common_delete) + ", " + product.name,
+                        tint = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
+            Row(
+                Modifier
+                    .weight(1f)
+                    .clickable(
+                        role = Role.Button,
+                        onClickLabel = stringResource(if (isEditing) R.string.products_edit_hint else R.string.products_grid_hint),
+                    ) { if (isEditing) onAction(ProductAction.Edit, product) else open = true }
+                    .padding(start = startPadding, end = startPadding, top = 10.dp, bottom = 10.dp)
+                    .semantics(mergeDescendants = true) { },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                ProductImage(product.imageFileName, modifier = Modifier.catalogMorph("image-${product.id}"))
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        product.name,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 17.sp,
+                        modifier = Modifier.catalogMorph("name-${product.id}"),
+                    )
+                    Text(
+                        stringResource(R.string.products_catalog_quantity, quantity),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        CurrencyFormatter.string(product.salePrice),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            AnimatedVisibility(
+                visible = isEditing && editing.canMove,
+                enter = fadeIn() + expandHorizontally(expandFrom = Alignment.Start),
+                exit = fadeOut() + shrinkHorizontally(shrinkTowards = Alignment.Start),
+            ) {
+                Row(Modifier.padding(end = 4.dp)) {
+                    IconButton(onClick = { editing.onMove(product, -1) }, enabled = canMoveUp) {
+                        Icon(Icons.Filled.KeyboardArrowUp, contentDescription = stringResource(R.string.stores_move_up) + ", " + product.name)
+                    }
+                    IconButton(onClick = { editing.onMove(product, 1) }, enabled = canMoveDown) {
+                        Icon(Icons.Filled.KeyboardArrowDown, contentDescription = stringResource(R.string.stores_move_down) + ", " + product.name)
+                    }
+                }
             }
         }
-    }
+        // Mesmo balao de acoes da grade (no iOS a lista abre a folha de acoes).
+        AppPopover(expanded = open, onDismiss = { open = false }) {
+            ProductActionsPopover(product, stringResource(R.string.products_catalog_quantity, quantity)) { action ->
+                open = false
+                scope.launch {
+                    delay(200)
+                    onAction(action, product)
+                }
+            }
+        }
     }
 }
 
@@ -731,65 +779,6 @@ private class CatalogEditing(
     val onDelete: (Product) -> Unit,
     val onMove: (Product, Int) -> Unit,
 )
-
-/**
- * Linha no modo Editar: apagar a esquerda, toque abre o editor e setas para reordenar. No Android as setas
- * fazem o papel do arrastar do iOS.
- */
-@Composable
-private fun EditableProductRow(
-    product: Product,
-    variants: List<ProductVariant>,
-    canMoveUp: Boolean,
-    canMoveDown: Boolean,
-    showsMove: Boolean,
-    onEdit: () -> Unit,
-    onDelete: () -> Unit,
-    onMove: (Int) -> Unit,
-) {
-    val quantity = NumberFormat.getNumberInstance().format(ProductVariantService.displayedQuantity(product, variants))
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(start = 2.dp, end = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(onClick = onDelete) {
-            Icon(
-                Icons.Filled.Delete,
-                contentDescription = stringResource(R.string.common_delete) + ", " + product.name,
-                tint = MaterialTheme.colorScheme.error,
-            )
-        }
-        Row(
-            Modifier
-                .weight(1f)
-                .clickable(role = Role.Button, onClickLabel = stringResource(R.string.products_edit_hint), onClick = onEdit)
-                .padding(vertical = 10.dp)
-                .semantics(mergeDescendants = true) { },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            ProductImage(product.imageFileName)
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(product.name, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
-                Text(
-                    stringResource(R.string.products_catalog_quantity, quantity),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        if (showsMove) {
-            IconButton(onClick = { onMove(-1) }, enabled = canMoveUp) {
-                Icon(Icons.Filled.KeyboardArrowUp, contentDescription = stringResource(R.string.stores_move_up) + ", " + product.name)
-            }
-            IconButton(onClick = { onMove(1) }, enabled = canMoveDown) {
-                Icon(Icons.Filled.KeyboardArrowDown, contentDescription = stringResource(R.string.stores_move_down) + ", " + product.name)
-            }
-        }
-    }
-}
 
 /** Confirmacao antes de apagar e aviso de erro. Mesmos textos do iOS. */
 @Composable

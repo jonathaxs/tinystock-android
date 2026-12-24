@@ -1,5 +1,6 @@
 package com.jonathaxs.tinystock.core.service
 
+import com.jonathaxs.tinystock.core.data.InMemoryImageFileStore
 import com.jonathaxs.tinystock.core.data.TinyStockStore
 import com.jonathaxs.tinystock.core.model.Product
 import com.jonathaxs.tinystock.core.model.ProductVariant
@@ -62,6 +63,48 @@ class StoreDeletionServiceTest {
         assertEquals(StoreLifecycleState.Active, restored.lifecycleState)
         assertNull(restored.archivedAt)
         assertNull(restored.trashedAt)
+    }
+
+    @Test
+    fun apagarTudoDeixaSoALojaInicialVaziaEApagaAsFotos() = withStore { store ->
+        val images = InMemoryImageFileStore()
+        val photo = images.write(byteArrayOf(1))
+        val profiles = listOf(
+            StoreProfile(id = StoreScope.PRIMARY_STORE_ID, name = "Loja da Ana", imageFileName = photo, isArchived = true, sortOrder = 3),
+            StoreProfile(name = "Ativa"),
+            StoreProfile(name = "Lixeira", isArchived = true, trashedAt = Instant.now()),
+        )
+        for (profile in profiles) {
+            val product = Product(storeID = profile.id, name = "Produto", imageFileName = images.write(byteArrayOf(2)))
+            val variant = ProductVariant(storeID = profile.id, productID = product.id, name = "Padrao", quantity = 1)
+            store.saveStore(profile)
+            store.saveProduct(product)
+            store.saveVariant(variant)
+            store.saveMovement(
+                StockMovement(
+                    storeID = profile.id,
+                    productID = product.id,
+                    variantID = variant.id,
+                    kindRawValue = StockMovementKind.InitialStock.rawValue,
+                    quantityDelta = 1,
+                    balanceAfter = 1,
+                ),
+            )
+            store.saveOrder(SalesOrder(storeID = profile.id))
+        }
+        assertEquals(StoreDeletionSummary(3, 3, 3, 3), StoreDeletionService.eraseAllSummary(store))
+
+        val date = Instant.ofEpochSecond(1_800_000_000)
+        val remaining = StoreDeletionService.eraseAllData("Minha loja", date, images, store)
+
+        assertEquals(listOf(remaining), store.stores())
+        assertEquals(StoreScope.PRIMARY_STORE_ID, remaining.id)
+        assertEquals("Minha loja", remaining.name)
+        assertEquals(StoreLifecycleState.Active, remaining.lifecycleState)
+        assertNull(remaining.imageFileName)
+        assertEquals(date, remaining.createdAt)
+        assertEquals(StoreDeletionSummary(0, 0, 0, 0), StoreDeletionService.eraseAllSummary(store))
+        assertTrue(images.files.isEmpty())
     }
 
     @Test

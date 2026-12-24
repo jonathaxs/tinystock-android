@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Fotoğrafı kaldır</string>
 
     <!-- Product detail -->
+    <string name="product_delete">Ürünü sil</string>
     <string name="product_delete_confirm_title">Bu ürün silinsin mi?</string>
     <string name="product_error_emptyName">Ürün için bir ad girin.</string>
     <string name="product_error_duplicateName">Bu mağazada bu adda bir ürün zaten var.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">Mağaza Çöp Kutusuna taşınsın mı?</string>
     <string name="stores_trash_confirm_message">\"%s\" ve tüm verileri kalıcı olarak silinmeden önce 30 gün boyunca Çöp Kutusunda kalacak.</string>
     <string name="stores_delete_confirm_title">Mağaza kalıcı olarak silinsin mi?</string>
+    <string name="stores_eraseAll">Her şeyi sil</string>
+    <string name="stores_eraseAll_confirm_title">Her şey silinsin mi?</string>
     <string name="settings_store_manage">Mağazaları yönet</string>
 
     <!-- Data store error -->

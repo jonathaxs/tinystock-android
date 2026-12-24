@@ -135,6 +135,7 @@ fun TinyStockApp(viewModel: MainViewModel = viewModel()) {
                 LaunchState.Welcome -> WelcomeScreen(
                     onComplete = viewModel::completeWelcome,
                     onBackupRestored = viewModel::onBackupRestored,
+                    viewModel = viewModel(key = "welcome-${viewModel.welcomeAttempt}"),
                 )
                 LaunchState.Main -> MainScreen(viewModel)
             }
@@ -191,6 +192,8 @@ private fun MainScreen(viewModel: MainViewModel) {
                         ProductAction.EditVariant -> navController.navigate(variantEditRoute(product.id))
                         ProductAction.Edit -> navController.navigate(productFormRoute(product.id))
                         ProductAction.Details -> navController.navigate("product/detail/${product.id}")
+                        // A propria Inicio pede a confirmacao e apaga.
+                        ProductAction.Delete -> Unit
                     }
                 },
                 onEditVariant = { variant -> navController.navigate(variantEditRoute(variant.productID, variant.id)) },
@@ -271,6 +274,7 @@ private fun MainScreen(viewModel: MainViewModel) {
                         onEditStore = { store -> navController.navigate(storeEditRoute(store.id)) { launchSingleTop = true } },
                         onOpenArchived = { navController.navigate(ROUTE_STORES_ARCHIVED) { launchSingleTop = true } },
                         onOpenTrash = { navController.navigate(ROUTE_STORES_TRASH) { launchSingleTop = true } },
+                        onAllDataErased = viewModel::onAllDataErased,
                         onBack = back,
                     )
                     SettingsPage.Colors -> {

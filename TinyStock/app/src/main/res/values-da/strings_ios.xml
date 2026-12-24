@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Fjern foto</string>
 
     <!-- Product detail -->
+    <string name="product_delete">Slet produkt</string>
     <string name="product_delete_confirm_title">Slet dette produkt?</string>
     <string name="product_error_emptyName">Indtast et navn til produktet.</string>
     <string name="product_error_duplicateName">Der findes allerede et produkt med dette navn i denne butik.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">Flyt butik til papirkurven?</string>
     <string name="stores_trash_confirm_message">\"%s\" og alle tilhørende data bliver liggende i papirkurven i 30 dage, før de slettes permanent.</string>
     <string name="stores_delete_confirm_title">Slet butik permanent?</string>
+    <string name="stores_eraseAll">Slet alt</string>
+    <string name="stores_eraseAll_confirm_title">Slet alt?</string>
     <string name="settings_store_manage">Administrer butikker</string>
 
     <!-- Data store error -->

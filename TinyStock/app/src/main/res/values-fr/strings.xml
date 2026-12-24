@@ -27,6 +27,9 @@
     <!-- Exclusao de loja: eventos ficam na agenda do aparelho, nao no Calendario do iPhone. -->
     <string name="stores_delete_confirm_message">\"%1$s\" et toutes ses données seront supprimées définitivement :\n\nProduits : %2$s\nVariantes : %3$s\nMouvements de stock : %4$s\nCommandes : %5$s\n\nLes événements déjà enregistrés dans le calendrier du téléphone ne seront pas modifiés. Cette action est irréversible.</string>
 
+    <!-- Apagar tudo: sem iCloud no Android. -->
+    <string name="stores_eraseAll_confirm_message">Toutes les boutiques et leurs données seront supprimées définitivement, y compris les boutiques archivées et celles de la Corbeille :\n\nProduits : %1$s\nVariantes : %2$s\nMouvements de stock : %3$s\nCommandes : %4$s\n\nPour garder une copie, exportez d\'abord une sauvegarde. Cette action est irréversible.</string>
+
     <!-- Exportar o backup: falha ao gravar o arquivo escolhido. -->
     <string name="settings_backup_error_export">Impossible d\'enregistrer le fichier de sauvegarde. Réessayez.</string>
 

@@ -5,22 +5,30 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -28,6 +36,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jonathaxs.tinystock.R
 import com.jonathaxs.tinystock.core.format.CurrencyFormatter
 import com.jonathaxs.tinystock.core.model.ProductVariant
+import com.jonathaxs.tinystock.core.service.ProductService
 import com.jonathaxs.tinystock.ui.components.ProductImage
 import com.jonathaxs.tinystock.ui.form.FormDivider
 import com.jonathaxs.tinystock.ui.form.FormPage
@@ -48,7 +57,11 @@ fun ProductDetailScreen(
     viewModel: ProductFormsViewModel = viewModel(),
 ) {
     LaunchedEffect(storeID) { viewModel.setStore(storeID) }
-    val data by viewModel.data.collectAsStateWithLifecycle()
+    val latest by viewModel.data.collectAsStateWithLifecycle()
+    // Apagado aqui mesmo: a tela segura os ultimos dados enquanto fecha, em vez de piscar vazia.
+    val shown = remember { arrayOf(latest) }
+    if (latest.product(productID) != null) shown[0] = latest
+    val data = shown[0]
     val product = data.product(productID) ?: return
     val variants = data.variants(product)
     val internal = variants.size == 1 && variants.first().isDefault
@@ -56,6 +69,7 @@ fun ProductDetailScreen(
     val unitProfit = product.salePrice - product.costPrice
     val negative = unitProfit < BigDecimal.ZERO
     val integer = NumberFormat.getIntegerInstance()
+    var isConfirmingDelete by rememberSaveable { mutableStateOf(false) }
 
     FormPage(
         title = stringResource(R.string.product_details_title),
@@ -155,5 +169,42 @@ fun ProductDetailScreen(
                 )
             }
         }
+        item("delete") {
+            FormSection(title = null) {
+                Text(
+                    stringResource(R.string.product_delete),
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button) { isConfirmingDelete = true }
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                )
+            }
+        }
     }
+
+    if (isConfirmingDelete) {
+        AlertDialog(
+            onDismissRequest = { isConfirmingDelete = false },
+            title = { Text(stringResource(R.string.product_delete_confirm_title)) },
+            text = { Text(product.name + "\n\n" + stringResource(R.string.products_delete_stock_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        isConfirmingDelete = false
+                        viewModel.save(photo = null, onSuccess = onClose) { ProductService.delete(product, viewModel.store) }
+                    },
+                ) {
+                    Text(stringResource(R.string.common_delete), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { isConfirmingDelete = false }) { Text(stringResource(R.string.common_cancel)) }
+            },
+        )
+    }
+    FormErrorAlert(viewModel, R.string.products_error_title)
 }

@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Remove photo</string>
 
     <!-- Product detail -->
+    <string name="product_delete">Delete Product</string>
     <string name="product_delete_confirm_title">Delete this product?</string>
     <string name="product_error_emptyName">Enter a name for the product.</string>
     <string name="product_error_duplicateName">A product with this name already exists in this store.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">Move store to Bin?</string>
     <string name="stores_trash_confirm_message">\"%s\" and all its data will remain in the Bin for 30 days before being permanently deleted.</string>
     <string name="stores_delete_confirm_title">Permanently delete store?</string>
+    <string name="stores_eraseAll">Delete Everything</string>
+    <string name="stores_eraseAll_confirm_title">Delete everything?</string>
     <string name="settings_store_manage">Manage stores</string>
 
     <!-- Data store error -->

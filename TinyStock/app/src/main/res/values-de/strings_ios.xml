@@ -48,6 +48,7 @@
     <string name="product_form_photo_remove">Foto entfernen</string>
 
     <!-- Product detail -->
+    <string name="product_delete">Produkt löschen</string>
     <string name="product_delete_confirm_title">Dieses Produkt löschen?</string>
     <string name="product_error_emptyName">Gib einen Namen für das Produkt ein.</string>
     <string name="product_error_duplicateName">Ein Produkt mit diesem Namen gibt es in diesem Shop bereits.</string>
@@ -200,6 +201,8 @@
     <string name="stores_trash_confirm_title">Shop in den Papierkorb legen?</string>
     <string name="stores_trash_confirm_message">\"%s\" und alle zugehörigen Daten bleiben 30 Tage im Papierkorb, bevor sie endgültig gelöscht werden.</string>
     <string name="stores_delete_confirm_title">Shop endgültig löschen?</string>
+    <string name="stores_eraseAll">Alles löschen</string>
+    <string name="stores_eraseAll_confirm_title">Alles löschen?</string>
     <string name="settings_store_manage">Shops verwalten</string>
 
     <!-- Data store error -->

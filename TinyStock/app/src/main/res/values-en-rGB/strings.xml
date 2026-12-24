@@ -27,6 +27,9 @@
     <!-- Exclusao de loja: eventos ficam na agenda do aparelho, nao no Calendario do iPhone. -->
     <string name="stores_delete_confirm_message">\"%1$s\" and all its data will be permanently deleted:\n\nProducts: %2$s\nVariations: %3$s\nStock movements: %4$s\nOrders: %5$s\n\nEvents already saved in the phone calendar will not be changed. This action cannot be undone.</string>
 
+    <!-- Apagar tudo: sem iCloud no Android. -->
+    <string name="stores_eraseAll_confirm_message">All stores and their data will be permanently deleted, including archived stores and the Bin:\n\nProducts: %1$s\nVariations: %2$s\nStock movements: %3$s\nOrders: %4$s\n\nTo keep a copy, export a backup first. This action cannot be undone.</string>
+
     <!-- Exportar o backup: falha ao gravar o arquivo escolhido. -->
     <string name="settings_backup_error_export">The backup file could not be saved. Try again.</string>
 
