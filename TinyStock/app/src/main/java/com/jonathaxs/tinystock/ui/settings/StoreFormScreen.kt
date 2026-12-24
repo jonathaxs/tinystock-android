@@ -84,6 +84,7 @@ fun StoreFormScreen(
                 photo,
                 onError = viewModel::showError,
                 placeholder = AppIcons.Storefront,
+                showsLabel = false,
                 chooseLabel = stringResource(R.string.store_form_photo_choose),
                 removeLabel = stringResource(R.string.store_form_photo_remove),
             )

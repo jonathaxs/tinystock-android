@@ -19,6 +19,7 @@
     <string name="common_ok">Tamam</string>
     <string name="keyboard_previous">Önceki alan</string>
     <string name="keyboard_next">Sonraki alan</string>
+    <string name="keyboard_hide">Klavyeyi gizle</string>
     <string name="common_close">Kapat</string>
     <string name="common_decrease">Azalt</string>
     <string name="common_increase">Artır</string>
@@ -43,6 +44,7 @@
     <string name="product_details_potentialRevenue">Gelir</string>
     <string name="product_details_potentialProfit">Kâr</string>
     <string name="product_details_potentialFooter">Mevcut stok ve kayıtlı fiyatlara göre, satış kanalı komisyonları hariç hesaplanır.</string>
+    <string name="product_form_photo_add">Fotoğraf ekle</string>
     <string name="product_form_photo_choose">Fotoğraf seç</string>
     <string name="product_form_photo_change">Fotoğrafı değiştir</string>
     <string name="product_form_photo_remove">Fotoğrafı kaldır</string>
@@ -498,7 +500,7 @@
     <string name="welcome_button_continue">Devam</string>
     <string name="welcome_button_skip">Atla</string>
     <string name="welcome_button_back">Geri</string>
-    <string name="welcome_button_finish">TinyStock\'u kullanmaya başla</string>
+    <string name="welcome_button_finish">Şimdi başla</string>
     <string name="welcome_start_restore">Yedeği geri yükle</string>
     <string name="welcome_restore_icloud">iCloud Drive\'dan</string>
     <string name="welcome_restore_file">JSON dosyasından</string>
@@ -508,7 +510,6 @@
     <string name="welcome_step_store_subtitle">Mağazanızın adı nedir? Bunu atlayıp daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
     <string name="welcome_store_field">Mağaza adı</string>
     <string name="welcome_button_addNow">Şimdi ekle</string>
-    <string name="welcome_button_addProduct">Ürün ekle</string>
     <string name="welcome_step_product_title">İlk ürününüz</string>
     <string name="welcome_step_product_subtitle">Sattığınız bir şeyi ekleyin. Bir dakikadan az sürer.</string>
     <string name="welcome_product_photo_title">Fotoğraf</string>
@@ -521,7 +522,7 @@
     <string name="welcome_step_variants_subtitle">Aynı ürünün renk veya beden gibi farklı türleri. Her birinin kendi stoğu olur.</string>
     <string name="welcome_variants_sizes">S,M,L</string>
     <string name="welcome_variants_with_title">Varyantlı</string>
-    <string name="welcome_variants_with_desc">S, M ve L bedenlerinde bir tişört, her bedenin kendi adediyle.</string>
+    <string name="welcome_variants_with_desc">Örnek: S, M ve L boylarında 3D bir kedi, her boyun kendi adediyle.</string>
     <string name="welcome_variants_without_title">Varyantsız</string>
     <string name="welcome_variants_without_desc">Tek tip olan bir ürün. Formda Varyantları var seçeneğini kapatın.</string>
     <string name="welcome_step_ready_title">Her şey hazır</string>

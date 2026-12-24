@@ -6,7 +6,9 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
@@ -26,15 +28,20 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -63,6 +70,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -134,6 +142,9 @@ fun WelcomeScreen(
         // Mesma regra de largura da Inicio (A11).
         val isWide = maxWidth >= 700.dp || (maxWidth >= 560.dp && isTablet)
         val panelWidth = if (maxWidth < 744.dp) 320.dp else 360.dp
+        // Com o teclado aberto (Sua loja) o titulo e o campo sobem para o topo e os botoes do rodape saem.
+        val isKeyboardUp = viewModel.step == WelcomeStep.Store &&
+            WindowInsets.ime.getBottom(LocalDensity.current) > WindowInsets.navigationBars.getBottom(LocalDensity.current)
         Row(Modifier.fillMaxSize()) {
             if (isWide) {
                 WelcomeContextPanel(
@@ -143,6 +154,7 @@ fun WelcomeScreen(
                     onBack = viewModel::goBack,
                     onRestore = onRestore,
                     onSkip = viewModel::skipProductTour,
+                    isKeyboardUp = isKeyboardUp,
                     modifier = Modifier.width(panelWidth),
                 )
                 VerticalDivider()
@@ -178,6 +190,7 @@ fun WelcomeScreen(
                                 onNameChange = { viewModel.storeName = it },
                                 onSubmit = { viewModel.advance(onComplete) },
                                 showsHeader = !isWide,
+                                isKeyboardUp = isKeyboardUp,
                             )
                             WelcomeStep.Product -> WelcomeProductStep(showsHeader = !isWide)
                             WelcomeStep.Variants -> WelcomeVariantsStep(showsHeader = !isWide)
@@ -185,7 +198,7 @@ fun WelcomeScreen(
                         }
                     }
                     // No layout largo os botoes ficam no painel da esquerda.
-                    if (viewModel.step != WelcomeStep.Start && !isWide) {
+                    if (viewModel.step != WelcomeStep.Start && !isWide && !isKeyboardUp) {
                         FooterButtons(
                             continueLabel = continueLabel(viewModel.step, viewModel.storeName),
                             showsSkip = viewModel.step.isProductTour,
@@ -290,8 +303,7 @@ private fun stepSubtitle(step: WelcomeStep): String = when (step) {
 @Composable
 private fun continueLabel(step: WelcomeStep, storeName: String): String = when {
     step == WelcomeStep.Store && storeName.isBlank() -> stringResource(R.string.welcome_button_skip)
-    step == WelcomeStep.Product -> stringResource(R.string.welcome_button_addNow)
-    step == WelcomeStep.Variants -> stringResource(R.string.welcome_button_addProduct)
+    step == WelcomeStep.Product || step == WelcomeStep.Variants -> stringResource(R.string.welcome_button_addNow)
     step == WelcomeStep.Ready -> stringResource(R.string.welcome_button_finish)
     else -> stringResource(R.string.welcome_button_continue)
 }
@@ -330,7 +342,7 @@ private fun WelcomeProgressBar(steps: List<WelcomeStep>, step: WelcomeStep) {
 
 /** Emoji num circulo com tom da cor de destaque, titulo e subtitulo da etapa. */
 @Composable
-private fun WelcomeStepHeader(step: WelcomeStep, title: String, subtitle: String) {
+private fun WelcomeStepHeader(step: WelcomeStep, title: String, subtitle: String, showsEmoji: Boolean = true) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -340,15 +352,18 @@ private fun WelcomeStepHeader(step: WelcomeStep, title: String, subtitle: String
     ) {
         // No Tudo pronto o emoji fica menor, para os cartoes e os botoes caberem sem rolar.
         val side = if (step == WelcomeStep.Ready) 64 else 88
-        Box(
-            Modifier
-                .padding(bottom = 4.dp)
-                .size(side.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
-                .clearAndSetSemantics { },
-            contentAlignment = Alignment.Center,
-        ) { Text(step.emoji, fontSize = (side / 2).sp) }
+        // Sai com o teclado aberto, para sobrar altura para o campo.
+        AnimatedVisibility(showsEmoji) {
+            Box(
+                Modifier
+                    .padding(bottom = 4.dp)
+                    .size(side.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
+                    .clearAndSetSemantics { },
+                contentAlignment = Alignment.Center,
+            ) { Text(step.emoji, fontSize = (side / 2).sp) }
+        }
         Text(
             title,
             fontSize = 34.sp,
@@ -368,9 +383,11 @@ private fun WelcomeStepHeader(step: WelcomeStep, title: String, subtitle: String
     }
 }
 
-/** Conteudo rolavel, centralizado na altura quando cabe. */
+/** Conteudo rolavel, centralizado na altura quando cabe; `alignsTop` leva para o topo (teclado aberto). */
 @Composable
-private fun StepScroll(content: @Composable () -> Unit) {
+private fun StepScroll(alignsTop: Boolean = false, content: @Composable () -> Unit) {
+    // 0 = topo, 0.5 = centro.
+    val position by animateFloatAsState(if (alignsTop) 0f else 0.5f, tween(300), label = "welcomeStepPosition")
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Column(
             Modifier
@@ -378,7 +395,7 @@ private fun StepScroll(content: @Composable () -> Unit) {
                 .verticalScroll(rememberScrollState())
                 .heightIn(min = maxHeight)
                 .padding(horizontal = AppStyle.HorizontalPadding, vertical = 16.dp),
-            verticalArrangement = Arrangement.Center,
+            verticalArrangement = Arrangement.aligned(BiasAlignment.Vertical(position * 2 - 1)),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) { content() }
     }
@@ -396,18 +413,21 @@ private fun WelcomeContextPanel(
     onBack: () -> Unit,
     onRestore: () -> Unit,
     onSkip: () -> Unit,
+    isKeyboardUp: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val isStart = step == WelcomeStep.Start
+    val headerPosition by animateFloatAsState(if (isKeyboardUp) 0f else 0.5f, tween(300), label = "welcomePanelPosition")
     Column(
         modifier
             .fillMaxHeight()
             .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.6f))
-            .windowInsetsPadding(WindowInsets.safeDrawing)
+            // Sem o teclado: os botoes continuam no rodape, atras dele, e o cabecalho sobe com o campo.
+            .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout))
             .padding(horizontal = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = BiasAlignment(0f, headerPosition * 2 - 1)) {
             Crossfade(targetState = step, animationSpec = tween(300), label = "welcomePanelHeader") { current ->
                 if (current != WelcomeStep.Start) {
                     WelcomeStepHeader(current, stepTitle(current), stepSubtitle(current))
@@ -520,7 +540,7 @@ private fun WelcomeProductStep(showsHeader: Boolean) {
     }
 }
 
-/** Com ou sem variacoes, com o exemplo dos tamanhos de uma camiseta. */
+/** Com ou sem variacoes, com o exemplo dos tamanhos de um produto. */
 @Composable
 private fun WelcomeVariantsStep(showsHeader: Boolean) {
     val sizes = stringResource(R.string.welcome_variants_sizes).split(",")
@@ -584,14 +604,21 @@ private fun TipRow(icon: ImageVector, color: Color, title: Int, desc: Int, acces
 }
 
 @Composable
-private fun WelcomeStoreStep(name: String, onNameChange: (String) -> Unit, onSubmit: () -> Unit, showsHeader: Boolean) {
+private fun WelcomeStoreStep(
+    name: String,
+    onNameChange: (String) -> Unit,
+    onSubmit: () -> Unit,
+    showsHeader: Boolean,
+    isKeyboardUp: Boolean,
+) {
     val label = stringResource(R.string.welcome_store_field)
-    StepScroll {
+    StepScroll(alignsTop = isKeyboardUp) {
         if (showsHeader) {
             WelcomeStepHeader(
                 WelcomeStep.Store,
                 stringResource(R.string.welcome_step_store_title),
                 stringResource(R.string.welcome_step_store_subtitle),
+                showsEmoji = !isKeyboardUp,
             )
             Spacer(Modifier.size(20.dp))
         }

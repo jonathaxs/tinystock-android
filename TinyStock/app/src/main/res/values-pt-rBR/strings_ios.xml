@@ -19,6 +19,7 @@
     <string name="common_ok">OK</string>
     <string name="keyboard_previous">Campo anterior</string>
     <string name="keyboard_next">Próximo campo</string>
+    <string name="keyboard_hide">Ocultar teclado</string>
     <string name="common_close">Fechar</string>
     <string name="common_decrease">Diminuir</string>
     <string name="common_increase">Aumentar</string>
@@ -43,6 +44,7 @@
     <string name="product_details_potentialRevenue">Receita</string>
     <string name="product_details_potentialProfit">Lucro</string>
     <string name="product_details_potentialFooter">Calculado com o estoque atual e os preços cadastrados, sem as taxas dos canais de venda.</string>
+    <string name="product_form_photo_add">Adicionar foto</string>
     <string name="product_form_photo_choose">Escolher foto</string>
     <string name="product_form_photo_change">Trocar foto</string>
     <string name="product_form_photo_remove">Remover foto</string>
@@ -498,7 +500,7 @@
     <string name="welcome_button_continue">Continuar</string>
     <string name="welcome_button_skip">Pular</string>
     <string name="welcome_button_back">Voltar</string>
-    <string name="welcome_button_finish">Começar a usar</string>
+    <string name="welcome_button_finish">Começar agora</string>
     <string name="welcome_start_restore">Restaurar backup</string>
     <string name="welcome_restore_icloud">Do iCloud Drive</string>
     <string name="welcome_restore_file">De um arquivo JSON</string>
@@ -508,7 +510,6 @@
     <string name="welcome_step_store_subtitle">Como sua loja se chama? Se preferir, pule e mude depois em Ajustes.</string>
     <string name="welcome_store_field">Nome da loja</string>
     <string name="welcome_button_addNow">Adicionar agora</string>
-    <string name="welcome_button_addProduct">Adicionar produto</string>
     <string name="welcome_step_product_title">Seu primeiro produto</string>
     <string name="welcome_step_product_subtitle">Cadastre algo que você vende. Leva menos de um minuto.</string>
     <string name="welcome_product_photo_title">Foto</string>
@@ -521,7 +522,7 @@
     <string name="welcome_step_variants_subtitle">São versões do mesmo produto, como cor ou tamanho. Cada uma tem o próprio estoque.</string>
     <string name="welcome_variants_sizes">P,M,G</string>
     <string name="welcome_variants_with_title">Com variações</string>
-    <string name="welcome_variants_with_desc">Uma camiseta em P, M e G, cada tamanho com a sua quantidade.</string>
+    <string name="welcome_variants_with_desc">Exemplo: um gatinho 3D em P, M e G, cada tamanho com a sua quantidade.</string>
     <string name="welcome_variants_without_title">Sem variações</string>
     <string name="welcome_variants_without_desc">Um produto de um jeito só. No formulário, desligue Possui variações.</string>
     <string name="welcome_step_ready_title">Tudo pronto</string>

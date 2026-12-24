@@ -19,6 +19,7 @@
     <string name="common_ok">好</string>
     <string name="keyboard_previous">上一栏</string>
     <string name="keyboard_next">下一栏</string>
+    <string name="keyboard_hide">隐藏键盘</string>
     <string name="common_close">关闭</string>
     <string name="common_decrease">减少</string>
     <string name="common_increase">增加</string>
@@ -43,6 +44,7 @@
     <string name="product_details_potentialRevenue">营收</string>
     <string name="product_details_potentialProfit">利润</string>
     <string name="product_details_potentialFooter">按当前库存和已填价格计算，不含销售渠道费用。</string>
+    <string name="product_form_photo_add">添加照片</string>
     <string name="product_form_photo_choose">选择照片</string>
     <string name="product_form_photo_change">更换照片</string>
     <string name="product_form_photo_remove">移除照片</string>
@@ -498,7 +500,7 @@
     <string name="welcome_button_continue">继续</string>
     <string name="welcome_button_skip">跳过</string>
     <string name="welcome_button_back">返回</string>
-    <string name="welcome_button_finish">开始使用 TinyStock</string>
+    <string name="welcome_button_finish">立即开始</string>
     <string name="welcome_start_restore">恢复备份</string>
     <string name="welcome_restore_icloud">从 iCloud Drive</string>
     <string name="welcome_restore_file">从 JSON 文件</string>
@@ -508,7 +510,6 @@
     <string name="welcome_step_store_subtitle">你的店铺叫什么名字？也可以先跳过，稍后在设置中修改。</string>
     <string name="welcome_store_field">店铺名称</string>
     <string name="welcome_button_addNow">立即添加</string>
-    <string name="welcome_button_addProduct">添加商品</string>
     <string name="welcome_step_product_title">第一件商品</string>
     <string name="welcome_step_product_subtitle">添加一件你在卖的商品，不到一分钟就能完成。</string>
     <string name="welcome_product_photo_title">照片</string>
@@ -521,7 +522,7 @@
     <string name="welcome_step_variants_subtitle">同一商品的不同款式，如颜色或尺码。每个规格各有独立库存。</string>
     <string name="welcome_variants_sizes">S,M,L</string>
     <string name="welcome_variants_with_title">包含规格</string>
-    <string name="welcome_variants_with_desc">例如 S、M、L 码的 T 恤，每个尺码各有独立数量。</string>
+    <string name="welcome_variants_with_desc">示例：S、M、L 三种尺寸的 3D 小猫，每个尺寸各有独立数量。</string>
     <string name="welcome_variants_without_title">不包含规格</string>
     <string name="welcome_variants_without_desc">只有单一形态的商品。在表单中关闭“包含规格”即可。</string>
     <string name="welcome_step_ready_title">准备就绪</string>

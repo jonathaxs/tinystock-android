@@ -19,6 +19,7 @@
     <string name="common_ok">확인</string>
     <string name="keyboard_previous">이전 입력란</string>
     <string name="keyboard_next">다음 입력란</string>
+    <string name="keyboard_hide">키보드 숨기기</string>
     <string name="common_close">닫기</string>
     <string name="common_decrease">감소</string>
     <string name="common_increase">증가</string>
@@ -43,6 +44,7 @@
     <string name="product_details_potentialRevenue">매출</string>
     <string name="product_details_potentialProfit">수익</string>
     <string name="product_details_potentialFooter">현재 재고와 등록된 가격을 기준으로 계산되며, 판매 채널 수수료는 제외됩니다.</string>
+    <string name="product_form_photo_add">사진 추가</string>
     <string name="product_form_photo_choose">사진 선택</string>
     <string name="product_form_photo_change">사진 변경</string>
     <string name="product_form_photo_remove">사진 제거</string>
@@ -498,7 +500,7 @@
     <string name="welcome_button_continue">계속</string>
     <string name="welcome_button_skip">건너뛰기</string>
     <string name="welcome_button_back">뒤로</string>
-    <string name="welcome_button_finish">TinyStock 시작하기</string>
+    <string name="welcome_button_finish">지금 시작하기</string>
     <string name="welcome_start_restore">백업 복원</string>
     <string name="welcome_restore_icloud">iCloud Drive에서</string>
     <string name="welcome_restore_file">JSON 파일에서</string>
@@ -508,7 +510,6 @@
     <string name="welcome_step_store_subtitle">스토어 이름은 무엇인가요? 건너뛰고 나중에 설정에서 변경할 수 있습니다.</string>
     <string name="welcome_store_field">스토어 이름</string>
     <string name="welcome_button_addNow">지금 추가</string>
-    <string name="welcome_button_addProduct">상품 추가</string>
     <string name="welcome_step_product_title">첫 번째 상품</string>
     <string name="welcome_step_product_subtitle">판매하는 상품을 등록하세요. 1분도 걸리지 않습니다.</string>
     <string name="welcome_product_photo_title">사진</string>
@@ -521,7 +522,7 @@
     <string name="welcome_step_variants_subtitle">색상이나 사이즈처럼 같은 상품의 여러 종류입니다. 옵션마다 별도의 재고를 관리합니다.</string>
     <string name="welcome_variants_sizes">S,M,L</string>
     <string name="welcome_variants_with_title">옵션 있음</string>
-    <string name="welcome_variants_with_desc">S, M, L 사이즈 티셔츠처럼 사이즈별로 각자 수량을 관리합니다.</string>
+    <string name="welcome_variants_with_desc">예: S, M, L 사이즈의 3D 고양이. 사이즈별로 수량을 따로 관리합니다.</string>
     <string name="welcome_variants_without_title">옵션 없음</string>
     <string name="welcome_variants_without_desc">단일 종류로만 판매하는 상품입니다. 등록 화면에서 \'옵션 있음\'을 끄세요.</string>
     <string name="welcome_step_ready_title">준비 완료</string>

@@ -19,6 +19,7 @@
     <string name="common_ok">OK</string>
     <string name="keyboard_previous">Vorig veld</string>
     <string name="keyboard_next">Volgend veld</string>
+    <string name="keyboard_hide">Verberg toetsenbord</string>
     <string name="common_close">Sluiten</string>
     <string name="common_decrease">Verlagen</string>
     <string name="common_increase">Verhogen</string>
@@ -43,6 +44,7 @@
     <string name="product_details_potentialRevenue">Omzet</string>
     <string name="product_details_potentialProfit">Winst</string>
     <string name="product_details_potentialFooter">Gebaseerd op de huidige voorraad en geregistreerde prijzen, zonder kosten van verkoopkanalen.</string>
+    <string name="product_form_photo_add">Foto toevoegen</string>
     <string name="product_form_photo_choose">Foto kiezen</string>
     <string name="product_form_photo_change">Foto wijzigen</string>
     <string name="product_form_photo_remove">Foto verwijderen</string>
@@ -498,7 +500,7 @@
     <string name="welcome_button_continue">Doorgaan</string>
     <string name="welcome_button_skip">Overslaan</string>
     <string name="welcome_button_back">Terug</string>
-    <string name="welcome_button_finish">TinyStock gebruiken</string>
+    <string name="welcome_button_finish">Nu beginnen</string>
     <string name="welcome_start_restore">Back-up herstellen</string>
     <string name="welcome_restore_icloud">Vanuit iCloud Drive</string>
     <string name="welcome_restore_file">Uit een JSON-bestand</string>
@@ -508,7 +510,6 @@
     <string name="welcome_step_store_subtitle">Hoe heet je winkel? Je kunt dit overslaan en later wijzigen in Instellingen.</string>
     <string name="welcome_store_field">Winkelnaam</string>
     <string name="welcome_button_addNow">Nu toevoegen</string>
-    <string name="welcome_button_addProduct">Product toevoegen</string>
     <string name="welcome_step_product_title">Je eerste product</string>
     <string name="welcome_step_product_subtitle">Voeg iets toe wat je verkoopt. Het duurt nog geen minuut.</string>
     <string name="welcome_product_photo_title">Foto</string>
@@ -521,7 +522,7 @@
     <string name="welcome_step_variants_subtitle">Uitvoeringen van hetzelfde product, zoals kleur of maat. Elke variant heeft een eigen voorraad.</string>
     <string name="welcome_variants_sizes">S,M,L</string>
     <string name="welcome_variants_with_title">Met varianten</string>
-    <string name="welcome_variants_with_desc">Een T-shirt in S, M en L, met voor elke maat een eigen aantal.</string>
+    <string name="welcome_variants_with_desc">Voorbeeld: een 3D-kat in S, M en L, met voor elke maat een eigen aantal.</string>
     <string name="welcome_variants_without_title">Zonder varianten</string>
     <string name="welcome_variants_without_desc">Een product dat maar in één uitvoering bestaat. Zet in het formulier Heeft varianten uit.</string>
     <string name="welcome_step_ready_title">Helemaal klaar</string>

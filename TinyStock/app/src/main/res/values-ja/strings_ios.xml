@@ -19,6 +19,7 @@
     <string name="common_ok">OK</string>
     <string name="keyboard_previous">前の項目</string>
     <string name="keyboard_next">次の項目</string>
+    <string name="keyboard_hide">キーボードを閉じる</string>
     <string name="common_close">閉じる</string>
     <string name="common_decrease">減らす</string>
     <string name="common_increase">増やす</string>
@@ -43,6 +44,7 @@
     <string name="product_details_potentialRevenue">売上見込み</string>
     <string name="product_details_potentialProfit">利益見込み</string>
     <string name="product_details_potentialFooter">現在の在庫と登録価格をもとに計算しています（販売チャネル手数料は含みません）。</string>
+    <string name="product_form_photo_add">写真を追加</string>
     <string name="product_form_photo_choose">写真を選択</string>
     <string name="product_form_photo_change">写真を変更</string>
     <string name="product_form_photo_remove">写真を削除</string>
@@ -498,7 +500,7 @@
     <string name="welcome_button_continue">続ける</string>
     <string name="welcome_button_skip">スキップ</string>
     <string name="welcome_button_back">戻る</string>
-    <string name="welcome_button_finish">TinyStockを使い始める</string>
+    <string name="welcome_button_finish">今すぐ始める</string>
     <string name="welcome_start_restore">バックアップを復元</string>
     <string name="welcome_restore_icloud">iCloud Driveから</string>
     <string name="welcome_restore_file">JSONファイルから</string>
@@ -508,7 +510,6 @@
     <string name="welcome_step_store_subtitle">ショップ名は何にしますか？スキップして、あとから「設定」で変更することもできます。</string>
     <string name="welcome_store_field">ショップ名</string>
     <string name="welcome_button_addNow">今すぐ追加</string>
-    <string name="welcome_button_addProduct">商品を追加</string>
     <string name="welcome_step_product_title">最初の商品</string>
     <string name="welcome_step_product_subtitle">販売している商品を登録しましょう。1分もかかりません。</string>
     <string name="welcome_product_photo_title">写真</string>
@@ -521,7 +522,7 @@
     <string name="welcome_step_variants_subtitle">色やサイズなど、同じ商品の種類です。それぞれに在庫を持てます。</string>
     <string name="welcome_variants_sizes">S,M,L</string>
     <string name="welcome_variants_with_title">バリエーションあり</string>
-    <string name="welcome_variants_with_desc">S、M、LのTシャツなど、サイズごとに在庫数を管理できます。</string>
+    <string name="welcome_variants_with_desc">例：S、M、Lの3Dの猫。サイズごとに在庫数を管理できます。</string>
     <string name="welcome_variants_without_title">バリエーションなし</string>
     <string name="welcome_variants_without_desc">1種類のみの商品です。フォームで「バリエーションあり」をオフにしてください。</string>
     <string name="welcome_step_ready_title">準備完了</string>

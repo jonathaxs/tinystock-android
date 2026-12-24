@@ -13,7 +13,9 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -46,7 +48,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import com.jonathaxs.tinystock.R
 import com.jonathaxs.tinystock.core.data.ImageFileStore
@@ -145,6 +149,8 @@ fun PhotoField(
     onError: (Int) -> Unit,
     modifier: Modifier = Modifier,
     placeholder: ImageVector = AppIcons.Box,
+    /** Texto acima da foto (Adicionar foto / Trocar foto). A loja nao mostra, como no iOS. */
+    showsLabel: Boolean = true,
     chooseLabel: String = stringResource(R.string.product_form_photo_choose),
     removeLabel: String = stringResource(R.string.product_form_photo_remove),
 ) {
@@ -170,14 +176,32 @@ fun PhotoField(
         if (taken) prepare(cameraUri)
     }
 
-    val changeLabel = stringResource(R.string.product_form_photo_change)
-    Box(modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.Center) {
+    val label = stringResource(
+        if (!showsLabel || draft.hasPhoto) R.string.product_form_photo_change else R.string.product_form_photo_add,
+    )
+    Column(
+        modifier.fillMaxWidth().padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        if (showsLabel) {
+            Text(
+                label,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 17.sp,
+                modifier = Modifier
+                    .clickable(enabled = !draft.isProcessing) { expanded = true }
+                    // O leitor de tela le o texto no botao da foto.
+                    .clearAndSetSemantics { },
+            )
+        }
         Box(
             Modifier
                 .clip(RoundedCornerShape(24.dp))
                 .clickable(enabled = !draft.isProcessing) { expanded = true }
                 .clearAndSetSemantics {
-                    contentDescription = changeLabel
+                    contentDescription = label
                     role = Role.Button
                 },
         ) {

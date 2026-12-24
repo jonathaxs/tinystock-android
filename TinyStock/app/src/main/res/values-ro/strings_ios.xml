@@ -19,6 +19,7 @@
     <string name="common_ok">OK</string>
     <string name="keyboard_previous">Câmpul anterior</string>
     <string name="keyboard_next">Câmpul următor</string>
+    <string name="keyboard_hide">Ascunde tastatura</string>
     <string name="common_close">Închide</string>
     <string name="common_decrease">Scade</string>
     <string name="common_increase">Crește</string>
@@ -43,6 +44,7 @@
     <string name="product_details_potentialRevenue">Venituri</string>
     <string name="product_details_potentialProfit">Profit</string>
     <string name="product_details_potentialFooter">Calculat pe baza stocului actual și a prețurilor înregistrate, fără comisioanele canalelor de vânzare.</string>
+    <string name="product_form_photo_add">Adaugă o fotografie</string>
     <string name="product_form_photo_choose">Alege o fotografie</string>
     <string name="product_form_photo_change">Schimbă fotografia</string>
     <string name="product_form_photo_remove">Elimină fotografia</string>
@@ -498,7 +500,7 @@
     <string name="welcome_button_continue">Continuă</string>
     <string name="welcome_button_skip">Omite</string>
     <string name="welcome_button_back">Înapoi</string>
-    <string name="welcome_button_finish">Începe să folosești TinyStock</string>
+    <string name="welcome_button_finish">Începe acum</string>
     <string name="welcome_start_restore">Restaurează backup</string>
     <string name="welcome_restore_icloud">Din iCloud Drive</string>
     <string name="welcome_restore_file">Dintr-un fișier JSON</string>
@@ -508,7 +510,6 @@
     <string name="welcome_step_store_subtitle">Cum se numește magazinul tău? Poți omite acest pas și îl poți schimba mai târziu în Setări.</string>
     <string name="welcome_store_field">Numele magazinului</string>
     <string name="welcome_button_addNow">Adaugă acum</string>
-    <string name="welcome_button_addProduct">Adaugă produs</string>
     <string name="welcome_step_product_title">Primul tău produs</string>
     <string name="welcome_step_product_subtitle">Adaugă ceva ce vinzi. Durează mai puțin de un minut.</string>
     <string name="welcome_product_photo_title">Fotografie</string>
@@ -521,7 +522,7 @@
     <string name="welcome_step_variants_subtitle">Versiuni ale aceluiași produs, precum culoarea sau mărimea. Fiecare are propriul stoc.</string>
     <string name="welcome_variants_sizes">S,M,L</string>
     <string name="welcome_variants_with_title">Cu variante</string>
-    <string name="welcome_variants_with_desc">Un tricou în S, M și L, fiecare mărime cu propria cantitate.</string>
+    <string name="welcome_variants_with_desc">Exemplu: o pisică 3D în S, M și L, fiecare mărime cu propria cantitate.</string>
     <string name="welcome_variants_without_title">Fără variante</string>
     <string name="welcome_variants_without_desc">Un produs disponibil într-un singur fel. În formular, dezactivează Are variante.</string>
     <string name="welcome_step_ready_title">Totul e pregătit</string>

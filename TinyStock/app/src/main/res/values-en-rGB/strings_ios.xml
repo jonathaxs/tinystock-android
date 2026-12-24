@@ -19,6 +19,7 @@
     <string name="common_ok">OK</string>
     <string name="keyboard_previous">Previous field</string>
     <string name="keyboard_next">Next field</string>
+    <string name="keyboard_hide">Hide keyboard</string>
     <string name="common_close">Close</string>
     <string name="common_decrease">Decrease</string>
     <string name="common_increase">Increase</string>
@@ -43,6 +44,7 @@
     <string name="product_details_potentialRevenue">Revenue</string>
     <string name="product_details_potentialProfit">Profit</string>
     <string name="product_details_potentialFooter">Based on current stock and registered prices, without sales channel fees.</string>
+    <string name="product_form_photo_add">Add photo</string>
     <string name="product_form_photo_choose">Choose photo</string>
     <string name="product_form_photo_change">Change photo</string>
     <string name="product_form_photo_remove">Remove photo</string>
@@ -498,7 +500,7 @@
     <string name="welcome_button_continue">Continue</string>
     <string name="welcome_button_skip">Skip</string>
     <string name="welcome_button_back">Back</string>
-    <string name="welcome_button_finish">Start Using TinyStock</string>
+    <string name="welcome_button_finish">Start Now</string>
     <string name="welcome_start_restore">Restore Backup</string>
     <string name="welcome_restore_icloud">From iCloud Drive</string>
     <string name="welcome_restore_file">From a JSON File</string>
@@ -508,7 +510,6 @@
     <string name="welcome_step_store_subtitle">What is your store called? You can skip this and change it later in Settings.</string>
     <string name="welcome_store_field">Store name</string>
     <string name="welcome_button_addNow">Add Now</string>
-    <string name="welcome_button_addProduct">Add Product</string>
     <string name="welcome_step_product_title">Your First Product</string>
     <string name="welcome_step_product_subtitle">Add something you sell. It takes less than a minute.</string>
     <string name="welcome_product_photo_title">Photo</string>
@@ -521,7 +522,7 @@
     <string name="welcome_step_variants_subtitle">Versions of the same product, like colour or size. Each one has its own stock.</string>
     <string name="welcome_variants_sizes">S,M,L</string>
     <string name="welcome_variants_with_title">With variations</string>
-    <string name="welcome_variants_with_desc">A T-shirt in S, M and L, each size with its own quantity.</string>
+    <string name="welcome_variants_with_desc">Example: a 3D cat in S, M and L, each size with its own quantity.</string>
     <string name="welcome_variants_without_title">Without variations</string>
     <string name="welcome_variants_without_desc">A product that comes one way only. In the form, turn off Has variations.</string>
     <string name="welcome_step_ready_title">All Set</string>

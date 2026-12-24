@@ -19,6 +19,7 @@
     <string name="common_ok">OK</string>
     <string name="keyboard_previous">Forrige felt</string>
     <string name="keyboard_next">Næste felt</string>
+    <string name="keyboard_hide">Skjul tastatur</string>
     <string name="common_close">Luk</string>
     <string name="common_decrease">Mindsk</string>
     <string name="common_increase">Forøg</string>
@@ -43,6 +44,7 @@
     <string name="product_details_potentialRevenue">Omsætning</string>
     <string name="product_details_potentialProfit">Fortjeneste</string>
     <string name="product_details_potentialFooter">Baseret på aktuelt lager og registrerede priser uden gebyrer fra salgskanaler.</string>
+    <string name="product_form_photo_add">Tilføj foto</string>
     <string name="product_form_photo_choose">Vælg foto</string>
     <string name="product_form_photo_change">Skift foto</string>
     <string name="product_form_photo_remove">Fjern foto</string>
@@ -498,7 +500,7 @@
     <string name="welcome_button_continue">Fortsæt</string>
     <string name="welcome_button_skip">Spring over</string>
     <string name="welcome_button_back">Tilbage</string>
-    <string name="welcome_button_finish">Begynd at bruge TinyStock</string>
+    <string name="welcome_button_finish">Start nu</string>
     <string name="welcome_start_restore">Gendan sikkerhedskopi</string>
     <string name="welcome_restore_icloud">Fra iCloud Drive</string>
     <string name="welcome_restore_file">Fra en JSON-fil</string>
@@ -508,7 +510,6 @@
     <string name="welcome_step_store_subtitle">Hvad hedder din butik? Du kan springe dette over og ændre det senere i Indstillinger.</string>
     <string name="welcome_store_field">Butiksnavn</string>
     <string name="welcome_button_addNow">Tilføj nu</string>
-    <string name="welcome_button_addProduct">Tilføj produkt</string>
     <string name="welcome_step_product_title">Dit første produkt</string>
     <string name="welcome_step_product_subtitle">Tilføj noget, du sælger. Det tager mindre end et minut.</string>
     <string name="welcome_product_photo_title">Foto</string>
@@ -521,7 +522,7 @@
     <string name="welcome_step_variants_subtitle">Udgaver af det samme produkt, som farve eller størrelse. Hver variant har sit eget lager.</string>
     <string name="welcome_variants_sizes">S,M,L</string>
     <string name="welcome_variants_with_title">Med varianter</string>
-    <string name="welcome_variants_with_desc">En T-shirt i S, M og L, hvor hver størrelse har sit eget antal.</string>
+    <string name="welcome_variants_with_desc">Eksempel: en 3D-kat i S, M og L, hvor hver størrelse har sit eget antal.</string>
     <string name="welcome_variants_without_title">Uden varianter</string>
     <string name="welcome_variants_without_desc">Et produkt, der kun findes i én udgave. Slå Har varianter fra i formularen.</string>
     <string name="welcome_step_ready_title">Alt er klar</string>

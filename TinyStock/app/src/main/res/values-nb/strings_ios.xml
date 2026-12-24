@@ -19,6 +19,7 @@
     <string name="common_ok">OK</string>
     <string name="keyboard_previous">Forrige felt</string>
     <string name="keyboard_next">Neste felt</string>
+    <string name="keyboard_hide">Skjul tastaturet</string>
     <string name="common_close">Lukk</string>
     <string name="common_decrease">Reduser</string>
     <string name="common_increase">Øk</string>
@@ -43,6 +44,7 @@
     <string name="product_details_potentialRevenue">Inntekt</string>
     <string name="product_details_potentialProfit">Fortjeneste</string>
     <string name="product_details_potentialFooter">Basert på nåværende lager og registrerte priser, uten gebyrer fra salgskanaler.</string>
+    <string name="product_form_photo_add">Legg til bilde</string>
     <string name="product_form_photo_choose">Velg bilde</string>
     <string name="product_form_photo_change">Bytt bilde</string>
     <string name="product_form_photo_remove">Fjern bilde</string>
@@ -498,7 +500,7 @@
     <string name="welcome_button_continue">Fortsett</string>
     <string name="welcome_button_skip">Hopp over</string>
     <string name="welcome_button_back">Tilbake</string>
-    <string name="welcome_button_finish">Begynn å bruke TinyStock</string>
+    <string name="welcome_button_finish">Start nå</string>
     <string name="welcome_start_restore">Gjenopprett sikkerhetskopi</string>
     <string name="welcome_restore_icloud">Fra iCloud Drive</string>
     <string name="welcome_restore_file">Fra en JSON-fil</string>
@@ -508,7 +510,6 @@
     <string name="welcome_step_store_subtitle">Hva heter butikken din? Du kan hoppe over dette og endre det senere i Innstillinger.</string>
     <string name="welcome_store_field">Butikknavn</string>
     <string name="welcome_button_addNow">Legg til nå</string>
-    <string name="welcome_button_addProduct">Legg til produkt</string>
     <string name="welcome_step_product_title">Ditt første produkt</string>
     <string name="welcome_step_product_subtitle">Legg til noe du selger. Det tar mindre enn ett minutt.</string>
     <string name="welcome_product_photo_title">Bilde</string>
@@ -521,7 +522,7 @@
     <string name="welcome_step_variants_subtitle">Utgaver av samme produkt, som farge eller størrelse. Hver variant har sitt eget lager.</string>
     <string name="welcome_variants_sizes">S,M,L</string>
     <string name="welcome_variants_with_title">Med varianter</string>
-    <string name="welcome_variants_with_desc">En T-skjorte i S, M og L, der hver størrelse har sitt eget antall.</string>
+    <string name="welcome_variants_with_desc">Eksempel: en 3D-katt i S, M og L, der hver størrelse har sitt eget antall.</string>
     <string name="welcome_variants_without_title">Uten varianter</string>
     <string name="welcome_variants_without_desc">Et produkt som bare finnes i én utgave. I skjemaet slår du av Har varianter.</string>
     <string name="welcome_step_ready_title">Alt er klart</string>

@@ -19,6 +19,7 @@
     <string name="common_ok">OK</string>
     <string name="keyboard_previous">Vorheriges Feld</string>
     <string name="keyboard_next">Nächstes Feld</string>
+    <string name="keyboard_hide">Tastatur ausblenden</string>
     <string name="common_close">Schließen</string>
     <string name="common_decrease">Verringern</string>
     <string name="common_increase">Erhöhen</string>
@@ -43,6 +44,7 @@
     <string name="product_details_potentialRevenue">Umsatz</string>
     <string name="product_details_potentialProfit">Gewinn</string>
     <string name="product_details_potentialFooter">Basierend auf dem aktuellen Bestand und den hinterlegten Preisen, ohne Gebühren der Verkaufskanäle.</string>
+    <string name="product_form_photo_add">Foto hinzufügen</string>
     <string name="product_form_photo_choose">Foto auswählen</string>
     <string name="product_form_photo_change">Foto ändern</string>
     <string name="product_form_photo_remove">Foto entfernen</string>
@@ -498,7 +500,7 @@
     <string name="welcome_button_continue">Weiter</string>
     <string name="welcome_button_skip">Überspringen</string>
     <string name="welcome_button_back">Zurück</string>
-    <string name="welcome_button_finish">TinyStock starten</string>
+    <string name="welcome_button_finish">Jetzt starten</string>
     <string name="welcome_start_restore">Backup wiederherstellen</string>
     <string name="welcome_restore_icloud">Aus iCloud Drive</string>
     <string name="welcome_restore_file">Aus einer JSON-Datei</string>
@@ -508,7 +510,6 @@
     <string name="welcome_step_store_subtitle">Wie heißt dein Shop? Du kannst das überspringen und später in den Einstellungen ändern.</string>
     <string name="welcome_store_field">Shop-Name</string>
     <string name="welcome_button_addNow">Jetzt hinzufügen</string>
-    <string name="welcome_button_addProduct">Produkt hinzufügen</string>
     <string name="welcome_step_product_title">Dein erstes Produkt</string>
     <string name="welcome_step_product_subtitle">Füge etwas hinzu, das du verkaufst. Das dauert weniger als eine Minute.</string>
     <string name="welcome_product_photo_title">Foto</string>
@@ -521,7 +522,7 @@
     <string name="welcome_step_variants_subtitle">Ausführungen desselben Produkts, etwa Farbe oder Größe. Jede hat ihren eigenen Bestand.</string>
     <string name="welcome_variants_sizes">S,M,L</string>
     <string name="welcome_variants_with_title">Mit Varianten</string>
-    <string name="welcome_variants_with_desc">Ein T-Shirt in S, M und L, jede Größe mit eigener Menge.</string>
+    <string name="welcome_variants_with_desc">Beispiel: eine 3D-Katze in S, M und L, jede Größe mit eigener Menge.</string>
     <string name="welcome_variants_without_title">Ohne Varianten</string>
     <string name="welcome_variants_without_desc">Ein Produkt, das es nur in einer Ausführung gibt. Schalte im Formular \"Hat Varianten\" aus.</string>
     <string name="welcome_step_ready_title">Alles bereit</string>
