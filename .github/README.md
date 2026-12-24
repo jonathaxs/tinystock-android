@@ -12,9 +12,9 @@ Dá para ter mais de uma loja, cada uma com seus produtos, e as notificações a
 
 Tem as mesmas funções da [versão iOS](https://github.com/jonathaxs/tinystock-ios) e é gratuito, sem anúncios, sem assinatura e sem cadastro.
 
-**Disponível em [APK](https://jonathasmotta.com/downloads/TinyStock-1.0-beta.apk)** para Android, com layout para tablets e dobráveis.
+**Disponível em [APK](https://jonathasmotta.com/downloads/TinyStock-1.0.apk)** para Android, com layout para tablets e dobráveis.
 
-## Funcionalidades - Versão 1.0 beta
+## Funcionalidades - Versão 1.0
 
 **Lojas**
 - Várias lojas independentes, com troca rápida entre elas.
@@ -123,7 +123,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 
 ## Instalação
 
-Por enquanto o app não está na Google Play. A versão 1.0 beta é distribuída como APK assinado, para instalação direta no aparelho: [baixar o TinyStock-1.0-beta.apk](https://jonathasmotta.com/downloads/TinyStock-1.0-beta.apk).
+Por enquanto o app não está na Google Play. A versão 1.0 é distribuída como APK assinado, para instalação direta no aparelho: [baixar o TinyStock-1.0.apk](https://jonathasmotta.com/downloads/TinyStock-1.0.apk).
 
 ## Privacidade
 
@@ -149,9 +149,9 @@ You can have more than one store, each with its own products, and notifications 
 
 It has the same features as the [iOS version](https://github.com/jonathaxs/tinystock-ios) and is free, with no ads, no subscription and no sign-up.
 
-**Available as an [APK](https://jonathasmotta.com/downloads/TinyStock-1.0-beta.apk)** for Android, with a layout for tablets and foldables.
+**Available as an [APK](https://jonathasmotta.com/downloads/TinyStock-1.0.apk)** for Android, with a layout for tablets and foldables.
 
-## Features - Version 1.0 beta
+## Features - Version 1.0
 
 **Stores**
 - Multiple independent stores, with quick switching between them.
@@ -260,7 +260,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 
 ## Installation
 
-The app is not on Google Play for now. Version 1.0 beta is distributed as a signed APK, to install directly on the device: [download TinyStock-1.0-beta.apk](https://jonathasmotta.com/downloads/TinyStock-1.0-beta.apk).
+The app is not on Google Play for now. Version 1.0 is distributed as a signed APK, to install directly on the device: [download TinyStock-1.0.apk](https://jonathasmotta.com/downloads/TinyStock-1.0.apk).
 
 ## Privacy
 
