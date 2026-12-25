@@ -121,6 +121,8 @@ fun HomeScreen(
     storeID: UUID,
     selectedStore: StoreProfile?,
     stores: List<StoreProfile>,
+    /** Quanto a caixa espera para subir as barras (mais ao sair das boas-vindas). */
+    takeBoxEntranceDelay: () -> Long,
     onSelectStore: (StoreProfile) -> Unit,
     onReports: () -> Unit,
     onCalendar: () -> Unit,
@@ -151,7 +153,9 @@ fun HomeScreen(
             onEditCurrent = { onEditStore() },
         )
     }
-    val hero = @Composable { modifier: Modifier -> HomeHero(data.products, data.variants, data.orders, modifier) }
+    val hero = @Composable { modifier: Modifier ->
+        HomeHero(data.products, data.variants, data.orders, takeBoxEntranceDelay, modifier)
+    }
     val pageButtons = @Composable { HomePageButtons(viewMode, viewModel::toggleViewMode, onReports, onCalendar, onSettings) }
     val addButton = @Composable { HomeAddButton(hasProducts = data.products.isNotEmpty(), onPick = onAdd) }
     val editing = CatalogEditing(

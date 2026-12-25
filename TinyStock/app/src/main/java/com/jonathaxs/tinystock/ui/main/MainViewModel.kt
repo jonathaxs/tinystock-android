@@ -250,7 +250,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    private var isLeavingWelcome = false
+
+    /**
+     * Espera antes de as barras da caixa crescerem. Ao sair das boas-vindas e maior, para elas terminarem de
+     * sumir (500 ms no `TinyStockApp`) e a subida ser vista. Vale uma vez so.
+     */
+    fun takeBoxEntranceDelay(): Long = (if (isLeavingWelcome) 600L else 150L).also { isLeavingWelcome = false }
+
     fun completeWelcome() {
+        isLeavingWelcome = true
         viewModelScope.launch { preferences.setDidCompleteWelcome(true) }
     }
 
@@ -260,6 +269,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             store.store(storeID)?.let { restored -> runCatching { session.select(restored) } }
             selectedID.value = session.selectedStoreID
+            isLeavingWelcome = true
             preferences.setDidCompleteWelcome(true)
         }
     }

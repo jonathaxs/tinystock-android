@@ -185,6 +185,7 @@ fun HomeHero(
     products: List<Product>,
     variants: List<ProductVariant>,
     orders: List<SalesOrder>,
+    takeEntranceDelay: () -> Long,
     modifier: Modifier = Modifier,
 ) {
     // Recalcula atrasos quando a tela cruza a meia-noite.
@@ -206,7 +207,7 @@ fun HomeHero(
         if (animationsOff) {
             growth.snapTo(1f)
         } else {
-            delay(150)
+            delay(takeEntranceDelay())
             growth.animateTo(1f, spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessVeryLow))
         }
     }

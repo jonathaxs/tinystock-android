@@ -169,6 +169,7 @@ private fun MainScreen(viewModel: MainViewModel) {
                 storeID = id,
                 selectedStore = selectedStore,
                 stores = stores,
+                takeBoxEntranceDelay = viewModel::takeBoxEntranceDelay,
                 onSelectStore = viewModel::select,
                 onReports = { viewModel.present(AppSheet.Reports) },
                 onCalendar = { viewModel.present(AppSheet.Calendar) },
